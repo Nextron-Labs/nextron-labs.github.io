@@ -3,6 +3,7 @@
   "featured": [
     "thor-lens",
     "thor-ui",
+    "kemtrail",
     "loki-rs",
     "nextron-relic",
     "yargen-go",
@@ -56,6 +57,24 @@
       "org": "Nextron-Labs",
       "github": "https://github.com/Nextron-Labs/thor-ui",
       "screenshot": "/images/projects/thor-ui.png"
+    },
+    {
+      "id": "js-analysis-mcp",
+      "name": "JS Analysis MCP",
+      "description": "Static-first deobfuscation and AST analysis for malicious JavaScript, from the command line or as MCP tools for AI agents.",
+      "about": "JS Analysis MCP unpacks and analyses malicious JavaScript such as WSH/JScript droppers and Node/npm malware. Wrapper stages run in an isolated VM that stops as soon as the next body is captured, so that body is never executed; it becomes a new layer and goes through the same steps.\n\nDeobfuscation builds on webcrack and Babel, with custom steps for obfuscators like JS-Confuser, and oxc-parser handles the analysis. Each run writes a report with triage, layers, IOCs and hits. The same pipeline is available from the CLI or as an MCP server, where agents can analyse samples, search and query the AST of each layer, and apply transforms.",
+      "tags": [
+        "javascript",
+        "malware-analysis",
+        "deobfuscation",
+        "mcp",
+        "ai"
+      ],
+      "status": "development",
+      "language": "TypeScript",
+      "org": "Nextron-Labs",
+      "github": "https://github.com/Nextron-Labs/js-analysis-mcp",
+      "screenshot": "/images/projects/js-analysis-mcp.png"
     }
   ],
   "overrides": {
@@ -148,7 +167,8 @@
     "AI": [
       "thor-ai-benchmarks",
       "thor-skill",
-      "neuron-loop"
+      "neuron-loop",
+      "js-analysis-mcp"
     ],
     "Integrations": [
       "thunderstorm-collector",
