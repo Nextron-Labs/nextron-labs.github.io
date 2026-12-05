@@ -115,6 +115,11 @@
     },
     "evtx-baseline": {
       "screenshot": ""
+    },
+    "kemtrail": {
+      "name": "KEMtrail",
+      "description": "Finds out which TLS and SSH services are ready for post-quantum cryptography, and what to change. Fast, standalone Rust scanner with HTML reports and CI gating.",
+      "screenshot": "/images/projects/kemtrail-report.png"
     }
   },
   "categories": {
@@ -128,7 +133,8 @@
       "sigma-rule-report",
       "gimphash",
       "thor-plugin",
-      "thor-plugin-jvm-crash-cluster"
+      "thor-plugin-jvm-crash-cluster",
+      "kemtrail"
     ],
     "Forensics": [
       "thor-lens",

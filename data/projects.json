@@ -1,36 +1,20 @@
 [
   {
-    "id": "nextron-labs-github-io",
-    "name": "nextron-labs.github.io",
-    "description": "The Nextron Labs Website",
+    "id": "kemtrail",
+    "name": "KEMtrail",
+    "description": "Rust scanner for post-quantum cryptography readiness. Assesses network services, detects classical cryptography dependencies, and provides migration guidance.",
     "tags": [
-      "security"
+      "scanner"
     ],
     "status": "active",
-    "github": "https://github.com/Nextron-Labs/nextron-labs.github.io",
+    "github": "https://github.com/Nextron-Labs/KEMtrail",
     "org": "Nextron-Labs",
-    "stars": 0,
-    "updatedAt": "2026-12-02T15:00:23Z",
-    "language": "TypeScript",
-    "docs": "https://nextron-labs.github.io/"
-  },
-  {
-    "id": "aptsimulator",
-    "name": "APTSimulator",
-    "description": "A toolset to make a system look as if it was the victim of an APT attack",
-    "tags": [
-      "apt"
-    ],
-    "status": "active",
-    "github": "https://github.com/Nextron-Labs/APTSimulator",
-    "org": "Nextron-Labs",
-    "stars": 2797,
-    "updatedAt": "2025-09-23T10:20:43Z",
-    "language": "Batchfile",
-    "license": "MIT",
-    "docs": "https://www.nextron-systems.com",
-    "about": "Important: Don't just ZIP download or clone the repo if you don't plan to develop some test. Use the package in the [release](https://github.com/Neo23x0/APTSimulator/releases) which contains a packaged version with encrypted archives that don't contain cleartext samples and tools.\n\nAPT Simulator is a Windows Batch script that uses a set of tools and output files to make a system look as if it was compromised. In contrast to other adversary simulation tools, APT Simulator is designed to make the application as simple as possible. You don't need to run a web server, database or any agents on set of virtual machines. Just download the prepared archive, extract and run the contained Batch file as Administrator. Running APT Simulator takes less than a minute of your time.",
-    "screenshot": "/images/projects/aptsimulator.png"
+    "stars": 67,
+    "updatedAt": "2026-12-03T22:23:32Z",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "about": "**Find out which of your TLS and SSH services are ready for post-quantum cryptography, and what to change.**\n\nKEMtrail is a fast, standalone scanner for post-quantum (PQ) migration. For every endpoint it reports, separately for key exchange and authentication:\n\n- **Supported:** which PQ, hybrid and classical options the service accepts\n- **Negotiated:** what a modern client actually gets\n- **Fallback:** whether classical-only clients can still connect\n- **Fix:** what to change, with configuration examples and references\n\nFailed or ambiguous probes are reported as *inconclusive*, never as \"no PQ support\".",
+    "screenshot": "/images/projects/kemtrail.png"
   },
   {
     "id": "loki-rs",
@@ -46,12 +30,62 @@
     "status": "active",
     "github": "https://github.com/Neo23x0/Loki-RS",
     "org": "Neo23x0",
-    "stars": 377,
+    "stars": 379,
     "updatedAt": "2026-09-27T08:35:41Z",
     "language": "Rust",
     "license": "GPL-3.0",
     "about": "A rewrite of [Loki](https://github.com/Neo23x0/Loki) in Rust. High-performance, multi-threaded YARA & IOC scanner in a single binary.\n\n**Status**: Beta. Works, but still under active development.",
     "screenshot": "/images/projects/loki-rs.png"
+  },
+  {
+    "id": "aptsimulator",
+    "name": "APTSimulator",
+    "description": "A toolset to make a system look as if it was the victim of an APT attack",
+    "tags": [
+      "apt"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/APTSimulator",
+    "org": "Nextron-Labs",
+    "stars": 2800,
+    "updatedAt": "2025-09-23T10:20:43Z",
+    "language": "Batchfile",
+    "license": "MIT",
+    "docs": "https://www.nextron-systems.com",
+    "about": "Important: Don't just ZIP download or clone the repo if you don't plan to develop some test. Use the package in the [release](https://github.com/Neo23x0/APTSimulator/releases) which contains a packaged version with encrypted archives that don't contain cleartext samples and tools.\n\nAPT Simulator is a Windows Batch script that uses a set of tools and output files to make a system look as if it was compromised. In contrast to other adversary simulation tools, APT Simulator is designed to make the application as simple as possible. You don't need to run a web server, database or any agents on set of virtual machines. Just download the prepared archive, extract and run the contained Batch file as Administrator. Running APT Simulator takes less than a minute of your time.",
+    "screenshot": "/images/projects/aptsimulator.png"
+  },
+  {
+    "id": "evtx-baseline",
+    "name": "evtx-baseline",
+    "description": "A repository hosting example goodware evtx logs containing sample software installation and basic user interaction",
+    "tags": [
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/evtx-baseline",
+    "org": "NextronSystems",
+    "stars": 95,
+    "updatedAt": "2026-09-14T13:29:35Z",
+    "language": "PowerShell",
+    "license": "Apache-2.0",
+    "about": "A repository hosting example goodware evtx logs containing sample software installation and basic user interaction",
+    "screenshot": "/images/projects/evtx-baseline.png"
+  },
+  {
+    "id": "nextron-labs-github-io",
+    "name": "nextron-labs.github.io",
+    "description": "The Nextron Labs Website",
+    "tags": [
+      "security"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/nextron-labs.github.io",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-12-02T15:08:25Z",
+    "language": "TypeScript",
+    "docs": "https://nextron-labs.github.io/"
   },
   {
     "id": "ransomware-simulator",
@@ -144,7 +178,7 @@
     "github": "https://github.com/Nextron-Labs/aurora-linux",
     "org": "Nextron-Labs",
     "stars": 10,
-    "updatedAt": "2026-12-02T15:01:25Z",
+    "updatedAt": "2026-12-03T21:48:44Z",
     "language": "Go",
     "license": "GPL-3.0",
     "about": "Real-time Sigma and IOC detection for Linux, built on eBPF.\n\nAurora Linux watches processes, files, network connections and the kernel through eBPF. It matches every event against the [SigmaHQ](https://github.com/SigmaHQ/sigma) Linux rules and IOC lists, and writes alerts as text or JSON. One binary, no kernel module, no auditd.",
@@ -170,23 +204,6 @@
     "license": "GPL-3.0",
     "about": "`surface-watch` monitors the authorized external attack surface of an organization over time.\n\nIt builds scan scope from known FQDNs and IPs plus automatic discovery for configured root domains, resolves candidate hosts, scans externally reachable ports with `nmap`, stores historical results in SQLite, detects meaningful changes between scans, and sends grouped webhook notifications to Slack, Microsoft Teams, or Discord.",
     "screenshot": "/images/projects/surface-watch.png"
-  },
-  {
-    "id": "evtx-baseline",
-    "name": "evtx-baseline",
-    "description": "A repository hosting example goodware evtx logs containing sample software installation and basic user interaction",
-    "tags": [
-      "go"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/evtx-baseline",
-    "org": "NextronSystems",
-    "stars": 94,
-    "updatedAt": "2026-09-14T13:29:35Z",
-    "language": "PowerShell",
-    "license": "Apache-2.0",
-    "about": "A repository hosting example goodware evtx logs containing sample software installation and basic user interaction",
-    "screenshot": "/images/projects/evtx-baseline.png"
   },
   {
     "id": "thor-plugin-jvm-crash-cluster",
@@ -270,7 +287,7 @@
     "github": "https://github.com/NextronSystems/jsonlog",
     "org": "NextronSystems",
     "stars": 2,
-    "updatedAt": "2026-11-20T11:48:57Z",
+    "updatedAt": "2026-12-04T14:13:20Z",
     "language": "Go",
     "license": "MIT",
     "about": "This library defines the structures in the output of the THOR APT Forensic Scanner. Use it to:\n\n- generate schemas for THOR JSON logs and the THOR audit trail\n- parse these formats into Go structures\n- convert JSON logs into text logs"
@@ -727,7 +744,7 @@
     "github": "https://github.com/NextronSystems/simplesyslog",
     "org": "NextronSystems",
     "stars": 23,
-    "updatedAt": "2026-11-30T12:44:43Z",
+    "updatedAt": "2026-12-03T14:34:31Z",
     "language": "Go",
     "license": "Apache-2.0"
   },
