@@ -62,7 +62,7 @@ export const CATEGORY_ORDER = [
 
 export const CATEGORY_BLURBS: Record<string, string> = {
   Detection: "Scanners, rule generators, IOCs and signature formats.",
-  Forensics: "Timelines, log formats and helpers for making sense of findings.",
+  Forensics: "Timelines, lab scans, artifact collection and log helpers.",
   AI: "Benchmarks, skills and LLM-driven workflows for security work.",
   Integrations: "Connectors that bring THOR and Thunderstorm into other platforms.",
   Simulation: "Tools that emulate attacker activity and watch exposure.",

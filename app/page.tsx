@@ -275,7 +275,7 @@ export default function HomePage() {
                 </h2>
               </div>
               <p className="max-w-sm text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
-                From detection engineering to small Go libraries — grouped by what they help you do.
+                From detection engineering to forensics and AI — grouped by what they help you do.
               </p>
             </div>
           </Reveal>

@@ -31,7 +31,7 @@ export default function ProjectsPage() {
             className="rise mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)]"
             style={{ "--delay": "160ms" } as React.CSSProperties}
           >
-            Scanners, rule generators, collectors, integrations and small libraries — built while working on THOR,
+            Scanners, rule generators, collectors and integrations — built while working on THOR,
             Aurora and Thunderstorm, and shared so others can use them too.
           </p>
         </header>

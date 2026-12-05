@@ -5,10 +5,10 @@
     "thor-ui",
     "kemtrail",
     "loki-rs",
+    "aurora-linux",
+    "thunderstorm-collector",
     "nextron-relic",
-    "yargen-go",
-    "thor-ai-benchmarks",
-    "aptsimulator"
+    "yargen-go"
   ],
   "hidden": [
     "nextron-labs-website",
@@ -17,7 +17,24 @@
     "thor-attck",
     "yara-x",
     "yaramod",
-    "binaryalert"
+    "binaryalert",
+    "go-elasticsearch",
+    "go-osversion",
+    "simplesyslog",
+    "go-taskscheduler",
+    "go-handle",
+    "universalpath",
+    "go-priority",
+    "go-ntlm-proxy-auth",
+    "go-evalostic",
+    "gen-grpc-go",
+    "go-misp",
+    "go-parseflags",
+    "go-ionice",
+    "go-cab",
+    "lzx",
+    "go-inject",
+    "jsonlog"
   ],
   "extraRepos": [
     "Neo23x0/Loki-RS",
@@ -161,7 +178,6 @@
       "thor2timesketch",
       "thor-syntax-highlighting",
       "evtx-baseline",
-      "jsonlog",
       "nextron-relic"
     ],
     "AI": [
@@ -200,24 +216,6 @@
       "aurora-helpers",
       "guides",
       "thunderstorm-deployment"
-    ],
-    "Libraries": [
-      "go-elasticsearch",
-      "go-osversion",
-      "simplesyslog",
-      "go-taskscheduler",
-      "go-handle",
-      "universalpath",
-      "go-priority",
-      "go-ntlm-proxy-auth",
-      "go-evalostic",
-      "gen-grpc-go",
-      "go-misp",
-      "go-parseflags",
-      "go-ionice",
-      "go-cab",
-      "lzx",
-      "go-inject"
     ]
   }
 }
