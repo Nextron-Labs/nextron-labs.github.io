@@ -34,7 +34,14 @@
     "go-cab",
     "lzx",
     "go-inject",
-    "jsonlog"
+    "jsonlog",
+    "thunderstorm-mock",
+    "thunderstorm-stub-server",
+    "neuron-loop",
+    "cortex-analyzers",
+    "ta-aurora",
+    "aurora-helpers",
+    "scanning-sql-databases"
   ],
   "extraRepos": [
     "Neo23x0/Loki-RS",
@@ -112,9 +119,6 @@
     "openrelik-worker-thor-lite": {
       "description": "OpenRelik worker that scans evidence with THOR Lite."
     },
-    "thunderstorm-mock": {
-      "description": "Mock implementation of the THOR Thunderstorm API for testing."
-    },
     "thunderstorm-openapi": {
       "description": "OpenAPI specification of the THOR Thunderstorm API."
     },
@@ -183,7 +187,6 @@
     "AI": [
       "thor-ai-benchmarks",
       "thor-skill",
-      "neuron-loop",
       "js-analysis-mcp"
     ],
     "Integrations": [
@@ -191,16 +194,12 @@
       "postfix2thunderstorm",
       "veeam-integration",
       "velociraptor-artifacts-thor",
-      "cortex-analyzers",
-      "ta-aurora",
       "openrelik-worker-thor-lite",
       "thor-microsoft-defender-guide",
       "asgard-playbooks",
       "thunderstormapi",
       "valhallaapi",
       "thunderstorm-openapi",
-      "thunderstorm-stub-server",
-      "thunderstorm-mock",
       "thor2wazuh",
       "management-center-playbooks"
     ],
@@ -212,8 +211,6 @@
     "Guides": [
       "nextron-helper-scripts",
       "scanning-containers",
-      "scanning-sql-databases",
-      "aurora-helpers",
       "guides",
       "thunderstorm-deployment"
     ]
