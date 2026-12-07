@@ -7,7 +7,7 @@ import { Parallax } from "@/components/fx/parallax"
 import { Reveal } from "@/components/fx/reveal"
 import { Spotlight } from "@/components/fx/spotlight"
 import { ProjectCard } from "@/components/projects/project-card"
-import { getCategories, getFeaturedProjects, getProjectStats } from "@/lib/projects"
+import { getCategories, getFeaturedProjects, getProjectStats, summarize } from "@/lib/projects"
 import { GITHUB_ORGS, HERO_ART } from "@/lib/site"
 
 const KEYWORDS = [
@@ -48,7 +48,7 @@ const PRINCIPLES = [
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties
 
 export default function HomePage() {
-  const featured = getFeaturedProjects().slice(0, 3)
+  const featured = getFeaturedProjects().slice(0, 3).map(summarize)
   const categories = getCategories().filter((c) => c.name !== "Tools")
   const stats = getProjectStats()
 

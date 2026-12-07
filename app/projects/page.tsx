@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { PageBackdrop } from "@/components/page-backdrop"
 import { ProjectExplorer } from "@/components/projects/project-explorer"
-import { getCategories, getProjects, getProjectStats } from "@/lib/projects"
+import { getCategories, getProjects, getProjectStats, summarize } from "@/lib/projects"
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 
 export default function ProjectsPage() {
-  const projects = getProjects()
+  const projects = getProjects().map(summarize)
   const categories = getCategories().map(({ name, count }) => ({ name, count }))
   const stats = getProjectStats()
 

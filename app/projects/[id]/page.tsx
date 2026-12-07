@@ -8,8 +8,9 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Calendar, Code2, Github, Scale, Star
 import { PageBackdrop } from "@/components/page-backdrop"
 import { ProjectCard } from "@/components/projects/project-card"
 import { ProjectCover } from "@/components/projects/project-cover"
+import { ProjectGallery } from "@/components/projects/project-gallery"
 import { Reveal } from "@/components/fx/reveal"
-import { getProject, getProjects, getRelatedProjects } from "@/lib/projects"
+import { getProject, getProjects, getRelatedProjects, summarize } from "@/lib/projects"
 import { formatMonth, formatStars, languageColor } from "@/lib/format"
 
 export function generateStaticParams() {
@@ -32,7 +33,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   const project = getProject(id)
   if (!project) notFound()
 
-  const related = getRelatedProjects(project, 3)
+  const related = getRelatedProjects(project, 3).map(summarize)
   const repoPath = project.github?.replace(/^https?:\/\/github\.com\//, "")
 
   const facts = [
@@ -130,6 +131,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             </div>
           </div>
         </Reveal>
+
+        {project.gallery.length > 0 && (
+          <section className="mt-16" aria-labelledby="screenshots-heading">
+            <Reveal>
+              <h2
+                id="screenshots-heading"
+                className="mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--color-text-muted)]"
+              >
+                Screenshots
+              </h2>
+              <ProjectGallery images={project.gallery} name={project.name} />
+            </Reveal>
+          </section>
+        )}
 
         {/* Body */}
         <div className="mt-20 grid gap-14 lg:grid-cols-[1fr_300px]">

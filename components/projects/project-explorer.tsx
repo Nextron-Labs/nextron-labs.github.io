@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Search, X } from "lucide-react"
-import type { ProjectView } from "@/lib/projects"
+import type { ProjectSummary } from "@/lib/projects"
 import { ProjectCard } from "./project-card"
 
 type SortKey = "featured" | "stars" | "recent" | "name"
@@ -15,7 +15,7 @@ const SORTS: { key: SortKey; label: string }[] = [
 ]
 
 interface ProjectExplorerProps {
-  projects: ProjectView[]
+  projects: ProjectSummary[]
   categories: { name: string; count: number }[]
 }
 

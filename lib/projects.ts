@@ -22,6 +22,8 @@ export interface Project {
   org?: string
   updatedAt?: string
   about?: string
+  /** Further screenshots for the project page, set in data/projects.curated.json. */
+  gallery?: { src: string; caption?: string }[]
 }
 
 export interface ProjectMedia {
@@ -32,11 +34,27 @@ export interface ProjectMedia {
   fit: "cover" | "contain"
 }
 
+export interface GalleryImage {
+  src: string
+  width: number
+  height: number
+  caption?: string
+}
+
 /** A project prepared for rendering. Serialisable, so it can be passed to client components. */
 export interface ProjectView extends Project {
   category: string
   featured: boolean
   media: ProjectMedia | null
+  gallery: GalleryImage[]
+}
+
+/** What cards and the explorer need: a ProjectView without the README text and the gallery. */
+export type ProjectSummary = Omit<ProjectView, "about" | "gallery">
+
+/** Strip a project down to what client components render, so pages don't ship every README excerpt. */
+export function summarize({ about: _about, gallery: _gallery, ...summary }: ProjectView): ProjectSummary {
+  return summary
 }
 
 interface CuratedConfig {
@@ -170,6 +188,33 @@ function resolveMedia(screenshot?: string): ProjectMedia | null {
   return { src: screenshot, width: size.width, height: size.height, fit }
 }
 
+function readSvgSize(file: string): { width: number; height: number } | null {
+  try {
+    const head = fs.readFileSync(file, "utf8").slice(0, 2000)
+    const tag = head.match(/<svg[^>]*>/)?.[0] ?? ""
+    const w = tag.match(/\swidth="([\d.]+)"/)?.[1]
+    const h = tag.match(/\sheight="([\d.]+)"/)?.[1]
+    if (w && h) return { width: Math.round(+w), height: Math.round(+h) }
+    const box = tag.match(/viewBox="[\d.-]+[\s,]+[\d.-]+[\s,]+([\d.]+)[\s,]+([\d.]+)"/)
+    if (box) return { width: Math.round(+box[1]), height: Math.round(+box[2]) }
+  } catch {
+    // fall through
+  }
+  return null
+}
+
+function resolveGallery(items: Project["gallery"]): GalleryImage[] {
+  const images: GalleryImage[] = []
+  for (const item of items ?? []) {
+    const file = path.join(process.cwd(), "public", item.src)
+    if (!fs.existsSync(file)) continue
+    const size = item.src.endsWith(".svg") ? readSvgSize(file) : readImageSize(file)
+    if (!size) continue
+    images.push({ src: item.src, ...size, ...(item.caption ? { caption: item.caption } : {}) })
+  }
+  return images
+}
+
 let cache: ProjectView[] | null = null
 
 export function getProjects(): ProjectView[] {
@@ -218,6 +263,7 @@ export function getProjects(): ProjectView[] {
       category: inferCategory(merged),
       featured: featuredOrder.includes(merged.id),
       media: resolveMedia(merged.screenshot),
+      gallery: resolveGallery(merged.gallery),
     })
   }
 

@@ -2,18 +2,18 @@
 
 import Link from "next/link"
 import { ArrowUpRight, Github, Star } from "lucide-react"
-import type { ProjectView } from "@/lib/projects"
+import type { ProjectSummary } from "@/lib/projects"
 import { formatMonth, formatStars, languageColor } from "@/lib/format"
 import { Spotlight } from "@/components/fx/spotlight"
 import { ProjectMedia } from "./project-media"
 
 interface ProjectCardProps {
-  project: ProjectView
+  project: ProjectSummary
   variant?: "default" | "hero"
   priority?: boolean
 }
 
-function Meta({ project }: { project: ProjectView }) {
+function Meta({ project }: { project: ProjectSummary }) {
   const updated = formatMonth(project.updatedAt)
   return (
     <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--color-text-muted)]">
@@ -31,7 +31,7 @@ function Meta({ project }: { project: ProjectView }) {
   )
 }
 
-function Badges({ project }: { project: ProjectView }) {
+function Badges({ project }: { project: ProjectSummary }) {
   const stars = formatStars(project.stars)
   return (
     <div className="pointer-events-none absolute inset-x-3 top-3 z-[2] flex items-start justify-between gap-2">
@@ -48,7 +48,7 @@ function Badges({ project }: { project: ProjectView }) {
   )
 }
 
-function GithubButton({ project }: { project: ProjectView }) {
+function GithubButton({ project }: { project: ProjectSummary }) {
   if (!project.github) return null
   return (
     <a
@@ -111,7 +111,7 @@ export function ProjectCard({ project, variant = "default", priority = false }: 
           </h3>
           <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)]" />
         </div>
-        <p className="line-clamp-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+        <p className="line-clamp-6 text-sm leading-relaxed text-[var(--color-text-secondary)]">
           {project.description || "Open-source project from the Nextron Research team."}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">

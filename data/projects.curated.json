@@ -51,7 +51,7 @@
     {
       "id": "thor-lens",
       "name": "THOR Lens",
-      "description": "Turns large THOR v11 audit trail logs into forensic timelines and analyst-friendly views, with a local web UI and an MCP server.",
+      "description": "Turns large THOR v11 audit trail logs into forensic timelines and analyst-friendly views. Run it on a workstation for a single case, or as a service that receives scans from many hosts, with a local web UI and an MCP server for AI agents.",
       "about": "THOR Lens is a CLI tool for analyzing THOR v11 Audit Trail JSONL logs. It imports large, verbose scan outputs into cases and turns them into usable forensic timelines and analyst-friendly views.\n\nCases can be explored in a local web UI or queried by LLM clients through the built-in MCP server.",
       "tags": [
         "thor",
@@ -62,12 +62,34 @@
       "status": "active",
       "language": "Go",
       "github": "https://github.com/Nextron-Labs/thor-lens",
-      "screenshot": "/images/projects/thor-lens-front-page.png"
+      "screenshot": "/images/projects/thor-lens-timeline.webp",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/thor-lens/modes.svg",
+          "caption": "Two modes, one program: a workstation for one analyst, a service for a team and AI agents"
+        },
+        {
+          "src": "/images/projects/gallery/thor-lens/case-review.webp",
+          "caption": "Case review with an analyst's verdicts, comments and tags"
+        },
+        {
+          "src": "/images/projects/gallery/thor-lens/service-start.webp",
+          "caption": "Service start page: the open case and where THOR and AI clients connect"
+        },
+        {
+          "src": "/images/projects/gallery/thor-lens/network-receiver.webp",
+          "caption": "The network receiver with incoming scans and their progress"
+        },
+        {
+          "src": "/images/projects/gallery/thor-lens/live-view.webp",
+          "caption": "Live view of the hosts that send scans to the service"
+        }
+      ]
     },
     {
       "id": "thor-ui",
       "name": "THOR UI",
-      "description": "Desktop app that sets up, runs and watches THOR 11 forensic lab scans: live findings, progress, CPU budget and what every thread is doing.",
+      "description": "Desktop app for Windows, Linux and macOS that sets up, runs and watches THOR 11 scans of mounted evidence. Live findings, progress, a shared CPU budget and what every thread is doing in one window, plus workflows that take it from one image to many.",
       "about": "THOR UI is a desktop app for Windows, Linux and macOS that sets up, runs and watches THOR 11 scans of mounted evidence. Findings, progress, CPU and memory, and what every thread is doing all appear live in one window.\n\nSeveral scans share one CPU budget that can be changed while they run, a stuck element can be skipped without restarting the scan, and workflows (beta) take it from one image to many: find the targets, prepare each one, scan it, publish the reports and clean up.",
       "tags": [
         "thor",
@@ -80,12 +102,46 @@
       "license": "GPL-3.0",
       "org": "Nextron-Labs",
       "github": "https://github.com/Nextron-Labs/thor-ui",
-      "screenshot": "/images/projects/thor-ui.png"
+      "screenshot": "/images/projects/thor-ui-findings.webp",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/thor-ui/activity-charts.webp",
+          "caption": "Memory and CPU use of a running scan over time"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ui/activity-hanging-simulated.webp",
+          "caption": "What every thread is doing, with one that may be hanging"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ui/skip-dialog-simulated.webp",
+          "caption": "Skipping a stuck element without restarting the scan"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ui/triage-message.webp",
+          "caption": "Filtering out a noisy finding while the scan runs"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ui/triage-details.webp",
+          "caption": "The details of a relevant finding"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ui/workflow-editor-command.webp",
+          "caption": "A workflow in the editor: find the images, mount, scan, report, clean up"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ui/workflow-run-done.webp",
+          "caption": "A finished workflow run, item by item"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ui/workflow-scans.webp",
+          "caption": "The scans of a workflow run on the Scans page"
+        }
+      ]
     },
     {
       "id": "js-analysis-mcp",
       "name": "JS Analysis MCP",
-      "description": "Static-first deobfuscation and AST analysis for malicious JavaScript, from the command line or as MCP tools for AI agents.",
+      "description": "Static-first deobfuscation and AST analysis for malicious JavaScript such as WSH droppers and npm malware. Wrapper stages are captured in an isolated VM but never run, and the whole pipeline is available from the command line or as MCP tools for AI agents.",
       "about": "JS Analysis MCP unpacks and analyses malicious JavaScript such as WSH/JScript droppers and Node/npm malware. Wrapper stages run in an isolated VM that stops as soon as the next body is captured, so that body is never executed; it becomes a new layer and goes through the same steps.\n\nDeobfuscation builds on webcrack and Babel, with custom steps for obfuscators like JS-Confuser, and oxc-parser handles the analysis. Each run writes a report with triage, layers, IOCs and hits. The same pipeline is available from the CLI or as an MCP server, where agents can analyse samples, search and query the AST of each layer, and apply transforms.",
       "tags": [
         "javascript",
@@ -104,62 +160,246 @@
   "overrides": {
     "loki-rs": {
       "name": "Loki-RS",
-      "description": "High-performance, multi-threaded YARA & IOC scanner written in Rust."
+      "description": "High-performance, multi-threaded YARA and IOC scanner in a single Rust binary, a rewrite of the classic Loki. Scans files and process memory, matches hashes, filenames and C2 indicators, and comes with a live terminal UI, HTML reports and JSONL output.",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/loki-rs/loki-screen-1.webp",
+          "caption": "Startup and scan output in the terminal"
+        },
+        {
+          "src": "/images/projects/gallery/loki-rs/loki-interrupt-menu.webp",
+          "caption": "The interrupt menu with live scan statistics"
+        },
+        {
+          "src": "/images/projects/gallery/loki-rs/loki-tui-1.webp",
+          "caption": "The terminal UI"
+        },
+        {
+          "src": "/images/projects/gallery/loki-rs/loki-html-report.webp",
+          "caption": "The HTML report"
+        }
+      ]
     },
     "yargen-go": {
       "name": "yarGen Go",
-      "description": "A YARA rule generator: builds rules from strings found in malware samples while filtering out goodware strings."
+      "description": "Automatic YARA rule generator and Go rewrite of yarGen: builds rules from strings and opcodes found in malware samples while filtering out goodware strings. Adds a web interface, editable scoring rules, super rules and optional LLM help for picking strings.",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/yargen-go/yargen-1.webp",
+          "caption": "Uploading samples and setting the options in the web interface"
+        },
+        {
+          "src": "/images/projects/gallery/yargen-go/yargen-2.webp",
+          "caption": "Generated rules with naming and metadata options"
+        },
+        {
+          "src": "/images/projects/gallery/yargen-go/yargen-3.webp",
+          "caption": "Managing the scoring rules"
+        }
+      ]
     },
     "sigma-rule-report": {
-      "description": "Generates reports and statistics about Sigma rule sets."
+      "description": "Generates a static HTML overview of a folder of Sigma rules without exposing their detection logic. Shows log source coverage, levels, statuses, tags, authors and references in one portable file.",
+      "name": "Sigma Rule Report"
     },
     "thunderstorm-collector": {
-      "description": "Collector scripts and binaries that send files from endpoints to a THOR Thunderstorm service."
+      "description": "Collector scripts and binaries that send selected files from endpoints to a THOR Thunderstorm service for analysis. Nothing to install: a portable Go binary or a standalone script filters by size, age and type, uploads the matches and exits.",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/thunderstorm-collector/collector-flow.svg",
+          "caption": "A collector selects files on the source system and uploads them to Thunderstorm"
+        }
+      ],
+      "name": "Thunderstorm Collectors"
     },
     "openrelik-worker-thor-lite": {
-      "description": "OpenRelik worker that scans evidence with THOR Lite."
+      "description": "OpenRelik worker that scans evidence with THOR Lite, the free edition of the THOR scanner. Add it to a workflow to scan files and directories for malicious content and get the text, JSON and HTML reports back as results.",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/openrelik-worker-thor-lite/openrelik-worker-thor-lite-html-report.webp",
+          "caption": "The THOR Lite HTML report inside OpenRelik"
+        }
+      ],
+      "name": "OpenRelik Worker for THOR Lite"
     },
     "thunderstorm-openapi": {
-      "description": "OpenAPI specification of the THOR Thunderstorm API."
+      "description": "OpenAPI specification of the THOR Thunderstorm API, with rendered documentation. A starting point for building or generating your own Thunderstorm clients and integrations.",
+      "name": "Thunderstorm OpenAPI"
     },
     "management-center-playbooks": {
-      "description": "Playbooks for the Nextron Management Center, e.g. for installing and maintaining Sysmon."
+      "description": "Playbooks for the Nextron Management Center that run tasks across many endpoints. Install, update and remove Sysmon, look for traces of log4j usage, or search log files for Log4Shell exploitation attempts.",
+      "name": "Management Center Playbooks"
     },
     "guides": {
-      "description": "Guides that explain how to use and integrate Nextron products."
+      "description": "Guides that explain how to use and integrate Nextron products. Currently covers getting THOR licenses through the Customer Portal API, integrations for Sekoia, and bringing THOR Cloud results into Elastic Security.",
+      "name": "Nextron Guides"
     },
     "thor-microsoft-defender-guide": {
-      "description": "Integration guide for running THOR alongside Microsoft Defender for Endpoint."
+      "description": "Guide for running THOR on endpoints through Microsoft Defender for Endpoint. Shows several ways to download and start THOR there, with THOR Seed or THOR Cloud, plus requirements and FAQs.",
+      "name": "THOR with Microsoft Defender"
     },
     "aurora-linux": {
       "name": "Aurora Linux",
-      "description": "Open-source agent that matches SigmaHQ Linux rules and IOCs in real time against eBPF events, and runs auditd rules without auditd.",
+      "description": "Open-source agent that matches the SigmaHQ Linux rules and IOCs in real time against eBPF events, and runs auditd rules without auditd. One binary and no kernel module; alerts go to stdout, a log file or the network as text or JSON.",
       "screenshot": "/images/projects/aurora-linux-cover.jpg"
     },
     "postfix2thunderstorm": {
-      "description": "Milter service for Postfix that scans incoming mail and attachments with THOR Thunderstorm."
+      "description": "Milter service for Postfix that scans incoming mail and attachments with THOR Thunderstorm. Based on the result, the mail server can accept, quarantine or discard each message."
     },
     "velociraptor-artifacts-thor": {
       "name": "Velociraptor Artifacts for THOR",
-      "description": "Velociraptor artifacts that run the THOR forensic scanner on Windows, Linux and macOS endpoints."
+      "description": "Velociraptor artifacts that run the THOR forensic scanner on Windows, Linux and macOS endpoints. Deploy THOR through your existing Velociraptor setup and collect the scan results along with the rest of your hunt."
     },
     "thor-skill": {
       "name": "THOR Skills",
-      "description": "Agent skills that help AI agents build THOR command lines, triage findings and troubleshoot scans."
+      "description": "Agent skills that help AI agents work with THOR: build correct command lines, triage findings, troubleshoot scans, write custom signatures and plugins, and roll THOR out. Covers THOR 10, THOR 11 and THOR Lite in the open Agent Skills format."
     },
     "iocs": {
-      "description": "Indicators of compromise from analyses and research by the Nextron threat research team."
+      "description": "Indicators of compromise from analyses and research by the Nextron threat research team. Each report, from ransomware and stealers to Linux backdoors, comes with the indicators to hunt for it in your own environment.",
+      "name": "Nextron IOCs"
     },
     "gimphash": {
-      "screenshot": "/images/projects/gimphash.png"
+      "screenshot": "/images/projects/gimphash.png",
+      "description": "An imphash equivalent for Go binaries. Go executables embed their dependencies, and gimphash hashes that package list from the pclntab, so related Go malware can be clustered the way imphash does it for classic PE files."
     },
     "evtx-baseline": {
-      "screenshot": ""
+      "screenshot": "",
+      "description": "Goodware Windows event logs from clean systems with software installation and basic user activity, recorded with Sysmon and extended logging. Useful for testing Sigma rules and other detections for false positives, from Windows 7 to Windows 11 and Server 2022.",
+      "name": "EVTX Baseline"
     },
     "kemtrail": {
       "name": "KEMtrail",
-      "description": "Finds out which TLS and SSH services are ready for post-quantum cryptography, and what to change. Fast, standalone Rust scanner with HTML reports and CI gating.",
-      "screenshot": "/images/projects/kemtrail-report.png"
+      "description": "Finds out which TLS and SSH services are ready for post-quantum cryptography, and what to change. A fast, standalone Rust scanner that reports supported, negotiated and fallback key exchange for every endpoint, with HTML reports and a CI gate.",
+      "screenshot": "/images/projects/kemtrail-report.png",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/kemtrail/screenshot-summary.svg",
+          "caption": "Summary of six lab endpoints with key exchange status and policy results"
+        },
+        {
+          "src": "/images/projects/gallery/kemtrail/screenshot-target.svg",
+          "caption": "Result for a classical-only TLS endpoint, with findings and recommended fixes"
+        }
+      ]
+    },
+    "thor-ai-benchmarks": {
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/thor-ai-benchmarks/quality-vs-cost.webp",
+          "caption": "Quality versus cost per run"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ai-benchmarks/quality-vs-speed.webp",
+          "caption": "Quality versus speed per assessed finding"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ai-benchmarks/cw-leaderboard.webp",
+          "caption": "Leaderboard by confidence-weighted score"
+        },
+        {
+          "src": "/images/projects/gallery/thor-ai-benchmarks/critical-miss-vs-false-review.webp",
+          "caption": "Critical miss rate versus false review load"
+        }
+      ],
+      "description": "How well do LLMs triage THOR forensic findings? This benchmark compares 90 models against human expert ground truth on 10 THOR reports and 189 classified findings, and scores accuracy, missed critical findings, review load, cost and speed.",
+      "name": "THOR AI Benchmarks"
+    },
+    "thor-syntax-highlighting": {
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/thor-syntax-highlighting/preview-light.webp",
+          "caption": "The light theme"
+        }
+      ],
+      "description": "Syntax highlighting for THOR text log files in Sublime Text, VS Code, Vim, Emacs and JetBrains IDEs. Levels, modules, scores and reasons stand out, so long scan logs are quicker to read, in dark and light themes.",
+      "name": "THOR Syntax Highlighting"
+    },
+    "veeam-integration": {
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/veeam-integration/pic3.webp",
+          "caption": "THOR as your own antivirus in Veeam's malware detection settings"
+        },
+        {
+          "src": "/images/projects/gallery/veeam-integration/pic4.webp",
+          "caption": "Scanning a backup with THOR"
+        },
+        {
+          "src": "/images/projects/gallery/veeam-integration/pic5.webp",
+          "caption": "The job log of a backup scan with a detected threat"
+        }
+      ],
+      "description": "Guide for integrating the THOR forensic scanner into Veeam Backup & Replication. Veeam then scans restore points with THOR for attacker artefacts and anomalies, for example to find the last clean restore point before a recovery.",
+      "name": "THOR for Veeam"
+    },
+    "aptsimulator": {
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/aptsimulator/apt-0.webp",
+          "caption": "Start screen"
+        },
+        {
+          "src": "/images/projects/gallery/aptsimulator/apt-1.webp",
+          "caption": "DNS cache, event log and hosts file manipulation"
+        },
+        {
+          "src": "/images/projects/gallery/aptsimulator/apt-2.webp",
+          "caption": "A guest user in the admin group and an LSASS dump"
+        },
+        {
+          "src": "/images/projects/gallery/aptsimulator/apt-c2.webp",
+          "caption": "C2 access and malicious user agents"
+        }
+      ],
+      "description": "A Windows batch toolset that makes a system look as if it was the victim of an APT attack. No server, database or agents: run it on a test system and see whether your detection and forensic tools notice the traces it leaves.",
+      "name": "APT Simulator"
+    },
+    "nextron-relic": {
+      "description": "Cross-platform forensic artifact collection for Windows, Linux and macOS, driven by declarative YAML profiles. One static binary per platform reads even locked files through raw NTFS access and packs everything into a ZIP with full provenance, standalone or with the Nextron Management Center.",
+      "name": "Nextron Relic"
+    },
+    "thunderstorm-deployment": {
+      "description": "Templates for running THOR Thunderstorm in container environments. A base container image and a Docker Compose file start the Thunderstorm web service with nothing more than your contract token.",
+      "name": "Thunderstorm Deployment"
+    },
+    "surface-watch": {
+      "description": "Monitors the authorized external attack surface of an organization over time. Discovers hosts for configured domains, scans reachable ports with nmap, keeps the history in SQLite and reports meaningful changes to Slack, Microsoft Teams or Discord."
+    },
+    "ransomware-simulator": {
+      "description": "A harmless way to check whether your antivirus and EDR stop ransomware. Simulates typical behaviour such as staging from a Word macro, deleting volume shadow copies, encrypting documents and dropping a ransom note, but only touches files it created itself.",
+      "name": "Ransomware Simulator"
+    },
+    "thor2wazuh": {
+      "description": "Two integrations that bring THOR findings into Wazuh: one for THOR scans on endpoints, sent by syslog, report files or the Wazuh agent, and one that polls THOR Cloud results from its API. Each comes with its own guide."
+    },
+    "yaml-ioc-specification": {
+      "description": "Specification of the YAML format for indicators of compromise used in Nextron products such as THOR. Comes with a JSON schema and test data, so other tools can read and write the same IOCs.",
+      "name": "YAML IOC Specification"
+    },
+    "thor-plugin-jvm-crash-cluster": {
+      "description": "THOR 11 plugin that flags bursts of JVM crash logs (hs_err_pid*.log) in the same directory. Several crashes of one service in a short time are a typical trace of retried memory corruption exploits such as CVE-2026-114938, which filename IOCs and YARA rules can't express.",
+      "name": "JVM Crash Cluster Plugin"
+    },
+    "thunderstormapi": {
+      "description": "Python module and command line client for the THOR Thunderstorm API. Submit samples to a Thunderstorm service from your own scripts and tools and get the scan results back as JSON."
+    },
+    "nextron-helper-scripts": {
+      "description": "Public tools, scripts and snippets that help when working with Nextron products. Includes a bulk license generator for the Management Center, a timestamp converter for importing old THOR logs into the Analysis Cockpit, and THOR Seed.",
+      "name": "Nextron Helper Scripts"
+    },
+    "valhallaapi": {
+      "description": "Python module and command line client for Valhalla, the Nextron YARA and Sigma rule feed. Retrieve rules in different formats, filter them and write them to disk, for example to feed your own scanners automatically."
+    },
+    "thor-plugin": {
+      "description": "Plugin interface for THOR 11. Plugins are ZIP archives with Go code that THOR runs during a scan: parse file formats THOR doesn't support yet, check conditions that IOCs and rules can't express, or extend THOR's output.",
+      "name": "THOR Plugin Interface"
+    },
+    "scanning-containers": {
+      "description": "Guides and scripts for scanning container images and running containers with THOR or THOR Thunderstorm. One directory per use case, for example Docker images scanned with a containerized THOR Lite, or images in AWS.",
+      "name": "Scanning Containers"
+    },
+    "thor2timesketch": {
+      "description": "thor2ts converts THOR logs into the format Timesketch expects. Put THOR findings on a shared timeline next to other forensic data and investigate them together as a team."
     }
   },
   "categories": {
