@@ -1,20 +1,58 @@
 [
   {
-    "id": "kemtrail",
-    "name": "KEMtrail",
-    "description": "Rust scanner for post-quantum cryptography readiness. Assesses network services, detects classical cryptography dependencies, and provides migration guidance.",
+    "id": "looks-like-work",
+    "name": "looks-like-work",
+    "description": "Looks Like Work - A Field Guide to Modern Phishing",
     "tags": [
-      "scanner"
+      "documentation"
     ],
     "status": "active",
-    "github": "https://github.com/Nextron-Labs/KEMtrail",
+    "github": "https://github.com/Nextron-Labs/looks-like-work",
     "org": "Nextron-Labs",
-    "stars": 67,
-    "updatedAt": "2026-12-03T22:23:32Z",
-    "language": "Rust",
-    "license": "Apache-2.0",
-    "about": "**Find out which of your TLS and SSH services are ready for post-quantum cryptography, and what to change.**\n\nKEMtrail is a fast, standalone scanner for post-quantum (PQ) migration. For every endpoint it reports, separately for key exchange and authentication:\n\n- **Supported:** which PQ, hybrid and classical options the service accepts\n- **Negotiated:** what a modern client actually gets\n- **Fallback:** whether classical-only clients can still connect\n- **Fix:** what to change, with configuration examples and references\n\nFailed or ambiguous probes are reported as *inconclusive*, never as \"no PQ support\".",
-    "screenshot": "/images/projects/kemtrail.png"
+    "stars": 1,
+    "updatedAt": "2026-12-11T21:10:35Z",
+    "language": "HTML",
+    "license": "MIT",
+    "docs": "https://nextron-labs.github.io/looks-like-work/",
+    "about": "A field guide to phishing disguised as everyday work, with documented examples, a printable one-pager, and a 10-minute interactive tour for employees.\n\nCreated by **Florian Roth** ([@cyb3rops](https://x.com/cyb3rops)). A [Nextron Labs](https://github.com/Nextron-Labs) project.\n\nIt's written for sales, engineering, finance and everyone else outside IT. Each example starts from a situation people recognize (a shared file, a buyer's meeting link, a recruiter's coding test, a supplier's new bank details), names the exact request, and gives one thing to do when you're in a hurry, plus a safe way to finish the task.\n\n**2027 edition.** Published in December 2026 as a heads-up before Christmas, for use throughout 2027. Every example shows when it was last reviewed. The sources were last checked on 11 December 2026."
+  },
+  {
+    "id": "surface-watch",
+    "name": "surface-watch",
+    "description": "surface-watch monitors the authorized external attack surface of an organization over time",
+    "tags": [
+      "attack",
+      "monitoring",
+      "network",
+      "scanning",
+      "security-tools"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/surface-watch",
+    "org": "Nextron-Labs",
+    "stars": 59,
+    "updatedAt": "2026-05-11T08:42:32Z",
+    "language": "Python",
+    "license": "GPL-3.0",
+    "about": "`surface-watch` monitors the authorized external attack surface of an organization over time.\n\nIt builds scan scope from known FQDNs and IPs plus automatic discovery for configured root domains, resolves candidate hosts, scans externally reachable ports with `nmap`, stores historical results in SQLite, detects meaningful changes between scans, and sends grouped webhook notifications to Slack, Microsoft Teams, or Discord.",
+    "screenshot": "/images/projects/surface-watch.png"
+  },
+  {
+    "id": "ransomware-simulator",
+    "name": "ransomware-simulator",
+    "description": "Ransomware simulator written in Golang",
+    "tags": [
+      "go"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/ransomware-simulator",
+    "org": "Nextron-Labs",
+    "stars": 492,
+    "updatedAt": "2022-06-30T12:45:56Z",
+    "language": "Go",
+    "license": "MIT",
+    "about": "____         _       __    ___              __\n     / __ \\ __ __ (_)____ / /__ / _ ) __ __ ____ / /__\n    / /_/ // // // // __//  '_// _  |/ // // __//  '_/\n    \\___\\_\\\\_,_//_/ \\__//_/\\_\\/____/ \\_,_/ \\__//_/\\_\\\n\nNextron Systems GmbH\n\nThe goal of this repository is to provide a simple, harmless way to check your AV's protection on ransomware.\n\nThis tool simulates typical ransomware behaviour, such as:\n\n- Staging from a Word document macro\n- Deleting Volume Shadow Copies\n- Encrypting documents (embedded and dropped by the simulator into a new folder)\n- Dropping a ransomware note to the user's desktop\n\nThe ransomware simulator takes no action that actually encrypts pre-existing files on the device, or deletes Volume Shadow Copies. However, any AV products looking for such behaviour should still hopefully trigger.",
+    "screenshot": "/images/projects/ransomware-simulator.png"
   },
   {
     "id": "loki-rs",
@@ -30,12 +68,46 @@
     "status": "active",
     "github": "https://github.com/Neo23x0/Loki-RS",
     "org": "Neo23x0",
-    "stars": 379,
+    "stars": 382,
     "updatedAt": "2026-09-27T08:35:41Z",
     "language": "Rust",
     "license": "GPL-3.0",
     "about": "A rewrite of [Loki](https://github.com/Neo23x0/Loki) in Rust. High-performance, multi-threaded YARA & IOC scanner in a single binary.\n\n**Status**: Beta. Works, but still under active development.",
     "screenshot": "/images/projects/loki-rs.png"
+  },
+  {
+    "id": "kemtrail",
+    "name": "KEMtrail",
+    "description": "Rust scanner for post-quantum cryptography readiness. Assesses network services, detects classical cryptography dependencies, and provides migration guidance.",
+    "tags": [
+      "scanner"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/KEMtrail",
+    "org": "Nextron-Labs",
+    "stars": 75,
+    "updatedAt": "2026-12-03T22:23:32Z",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "about": "**Find out which of your TLS and SSH services are ready for post-quantum cryptography, and what to change.**\n\nKEMtrail is a fast, standalone scanner for post-quantum (PQ) migration. For every endpoint it reports, separately for key exchange and authentication:\n\n- **Supported:** which PQ, hybrid and classical options the service accepts\n- **Negotiated:** what a modern client actually gets\n- **Fallback:** whether classical-only clients can still connect\n- **Fix:** what to change, with configuration examples and references\n\nFailed or ambiguous probes are reported as *inconclusive*, never as \"no PQ support\".",
+    "screenshot": "/images/projects/kemtrail.png"
+  },
+  {
+    "id": "iocs",
+    "name": "iocs",
+    "description": "Indicators of compromise from to analysis and research by Nextron Threat Research team",
+    "tags": [
+      "ioc",
+      "threat-hunting"
+    ],
+    "status": "active",
+    "github": "https://github.com/NextronSystems/iocs",
+    "org": "NextronSystems",
+    "stars": 27,
+    "updatedAt": "2026-12-08T13:46:28Z",
+    "language": "Python",
+    "docs": "https://www.nextron-systems.com/blog/",
+    "about": "The following repository contains indicators of compromise related to analysis and research by Nextron Threat Research team\n\n- [Peach-Sandstorm - False Font Malware](https://github.com/NextronSystems/iocs/blob/master/reports/peach_sandstorm_false_font/readme.md)\n- [DarkPink- KamiKakaBot Malware](https://github.com/NextronSystems/iocs/blob/master/reports/dark_pink_kamikakabot/readme.md)\n- [In-Depth Analysis of Lynx Ransomware](https://github.com/NextronSystems/iocs/blob/master/reports/lynx_ransomware/readme.md)\n- [Katz Stealer Threat Analysis](https://github.com/NextronSystems/iocs/blob/master/reports/katz_stealer/readme.md)\n- [Plague Linux PAM Backdoor Threat Analysis](https://github.com/NextronSystems/iocs/blob/master/reports/plague_backdoor/readme.md)\n- [APT36 Sindoor dropper](https://github.com/NextronSystems/iocs/blob/master/reports/sindoor_dropper/readme.md)\n- [UNC1549 (Nimbus Manticore) Infection Chain](https://github.com/NextronSystems/iocs/blob/master/reports/UNC1549%20(Nimbus%20Manticore)/readme.md)\n- [WHQL-signed Windows kernel drivers](https://github.com/NextronSystems/iocs/blob/master/reports/whql-signed/readme.md)\n- [Bootkits](https://github.com/NextronSystems/iocs/blob/master/reports/bootkits/readme.md)\n- [SSH Hijack](https://github.com/NextronSystems/iocs/blob/master/reports/sshhijack/readme.md)\n- [Ukraine-Targeted Phishing Delivers a Telegram-Controlled VBScript RAT](https://github.com/NextronSystems/iocs/blob/master/reports/2026-08-ukraine-telegram-vbscript-rat/README.md)\n- [A New Variant of Blinder Tunnel with Zero AV Detection](https://github.com/NextronSystems/iocs/blob/master/reports/A%20New%20Variant%20of%20Blinder%20Tunnel%20with%20Zero%20AV%20Detection/README.md)\n- [A .NET Rewrite of the WebSockets Backdoor Downloader](https://github.com/NextronSystems/iocs/blob/master/reports/A%20.NET%20Rewrite%20of%20the%20WebSockets%20Backdoor%20Downloader/README.md)\n- [Hunting APT28: How We Caught Covenant Grunt Hiding in Office Documents](https://github.com/NextronSystems/iocs/blob/master/reports/Hunting%20APT28:%20How%20We%20Caught%20Covenant%20Grunt%20Hiding%20in%20Office%20Documents/readme.md)\n- [Hunting Kimsuky: Multi-Language LNK Lures Delivering Persistent Backdoors](https://github.com/NextronSystems/iocs/blob/master/reports/Hunting%20Kimsuky:%20Multi-Language%20LNK%20Lures%20Delivering%20Persistent%20Backdoors/readme.md)\n- [Arabic Espionage Campaigns](https://github.com/NextronSystems/iocs/blob/master/reports/Arabic%20espionage%20campaigns%20/readme.md)\n- [oledlg.dll Sideloading Chain To RRCfg Implant](https://github.com/NextronSystems/iocs/blob/master/reports/rrcfg_implant/README.md)\n- [Gorbag: Russia-Aligned Espionage Targeting Ukrainian Frontline Institutions](https://github.com/NextronSystems/iocs/blob/master/reports/Russia-Aligned%20Espionage%20Targeting%20Ukrainian%20Frontline%20Institutions/readme.md)\n- [CopperDragon: Tracking the Sparrow Framework Around the Globe](https://github.com/NextronSystems/iocs/blob/master/reports/CopperDragon:%20Tracking%20the%20Sparrow%20Framework%20Around%20the%20Globe/readme.md)\n- [clamp4js npm dropper (clampony / safeclamp3 campaign)](https://github.com/NextronSystems/iocs/blob/master/reports/clamp4js/README.md)\n- [Patchwork Sideloading Chains: LNK Downloaders, Decoy PDFs and Six Loader Families](https://github.com/NextronSystems/iocs/blob/master/reports/Patchwork%20Sideloading%20Chains:%20LNK%20Downloaders,%20Decoy%20PDFs%20and%20Six%20Loader%20Families/readme.md)"
   },
   {
     "id": "aptsimulator",
@@ -54,6 +126,22 @@
     "docs": "https://www.nextron-systems.com",
     "about": "Important: Don't just ZIP download or clone the repo if you don't plan to develop some test. Use the package in the [release](https://github.com/Neo23x0/APTSimulator/releases) which contains a packaged version with encrypted archives that don't contain cleartext samples and tools.\n\nAPT Simulator is a Windows Batch script that uses a set of tools and output files to make a system look as if it was compromised. In contrast to other adversary simulation tools, APT Simulator is designed to make the application as simple as possible. You don't need to run a web server, database or any agents on set of virtual machines. Just download the prepared archive, extract and run the contained Batch file as Administrator. Running APT Simulator takes less than a minute of your time.",
     "screenshot": "/images/projects/aptsimulator.png"
+  },
+  {
+    "id": "js-analysis-mcp",
+    "name": "js-analysis-mcp",
+    "description": "Static-first JavaScript malware deobfuscation and AST analysis, exposed as MCP tools for AI agents.",
+    "tags": [
+      "malware"
+    ],
+    "status": "active",
+    "github": "https://github.com/Nextron-Labs/js-analysis-mcp",
+    "org": "Nextron-Labs",
+    "stars": 0,
+    "updatedAt": "2026-12-07T22:22:42Z",
+    "language": "TypeScript",
+    "about": "Static-first deobfuscation and AST analysis for malicious JavaScript (WSH/JScript droppers, Node/npm malware),\nbuilt on [webcrack](https://github.com/j4k0xb/webcrack) (Babel transforms) and\n[oxc-parser](https://oxc.rs) (fast ESTree parsing for analysis). Usable from the CLI or by any MCP-capable agent.",
+    "screenshot": "/images/projects/js-analysis-mcp.png"
   },
   {
     "id": "evtx-baseline",
@@ -83,26 +171,9 @@
     "github": "https://github.com/Nextron-Labs/nextron-labs.github.io",
     "org": "Nextron-Labs",
     "stars": 0,
-    "updatedAt": "2026-12-02T15:08:25Z",
+    "updatedAt": "2026-12-07T14:55:47Z",
     "language": "TypeScript",
     "docs": "https://nextron-labs.github.io/"
-  },
-  {
-    "id": "ransomware-simulator",
-    "name": "ransomware-simulator",
-    "description": "Ransomware simulator written in Golang",
-    "tags": [
-      "go"
-    ],
-    "status": "active",
-    "github": "https://github.com/Nextron-Labs/ransomware-simulator",
-    "org": "Nextron-Labs",
-    "stars": 491,
-    "updatedAt": "2022-06-30T12:45:56Z",
-    "language": "Go",
-    "license": "MIT",
-    "about": "____         _       __    ___              __\n     / __ \\ __ __ (_)____ / /__ / _ ) __ __ ____ / /__\n    / /_/ // // // // __//  '_// _  |/ // // __//  '_/\n    \\___\\_\\\\_,_//_/ \\__//_/\\_\\/____/ \\_,_/ \\__//_/\\_\\\n\nNextron Systems GmbH\n\nThe goal of this repository is to provide a simple, harmless way to check your AV's protection on ransomware.\n\nThis tool simulates typical ransomware behaviour, such as:\n\n- Staging from a Word document macro\n- Deleting Volume Shadow Copies\n- Encrypting documents (embedded and dropped by the simulator into a new folder)\n- Dropping a ransomware note to the user's desktop\n\nThe ransomware simulator takes no action that actually encrypts pre-existing files on the device, or deletes Volume Shadow Copies. However, any AV products looking for such behaviour should still hopefully trigger.",
-    "screenshot": "/images/projects/ransomware-simulator.png"
   },
   {
     "id": "ta-aurora",
@@ -178,32 +249,11 @@
     "github": "https://github.com/Nextron-Labs/aurora-linux",
     "org": "Nextron-Labs",
     "stars": 10,
-    "updatedAt": "2026-12-03T21:48:44Z",
+    "updatedAt": "2026-12-06T15:22:07Z",
     "language": "Go",
     "license": "GPL-3.0",
     "about": "Real-time Sigma and IOC detection for Linux, built on eBPF.\n\nAurora Linux watches processes, files, network connections and the kernel through eBPF. It matches every event against the [SigmaHQ](https://github.com/SigmaHQ/sigma) Linux rules and IOC lists, and writes alerts as text or JSON. One binary, no kernel module, no auditd.",
     "screenshot": "/images/projects/aurora-linux.png"
-  },
-  {
-    "id": "surface-watch",
-    "name": "surface-watch",
-    "description": "surface-watch monitors the authorized external attack surface of an organization over time",
-    "tags": [
-      "attack",
-      "monitoring",
-      "network",
-      "scanning",
-      "security-tools"
-    ],
-    "status": "active",
-    "github": "https://github.com/Nextron-Labs/surface-watch",
-    "org": "Nextron-Labs",
-    "stars": 58,
-    "updatedAt": "2026-05-11T08:42:32Z",
-    "language": "Python",
-    "license": "GPL-3.0",
-    "about": "`surface-watch` monitors the authorized external attack surface of an organization over time.\n\nIt builds scan scope from known FQDNs and IPs plus automatic discovery for configured root domains, resolves candidate hosts, scans externally reachable ports with `nmap`, stores historical results in SQLite, detects meaningful changes between scans, and sends grouped webhook notifications to Slack, Microsoft Teams, or Discord.",
-    "screenshot": "/images/projects/surface-watch.png"
   },
   {
     "id": "thor-plugin-jvm-crash-cluster",
@@ -287,27 +337,10 @@
     "github": "https://github.com/NextronSystems/jsonlog",
     "org": "NextronSystems",
     "stars": 2,
-    "updatedAt": "2026-12-04T14:13:20Z",
+    "updatedAt": "2026-12-10T14:34:35Z",
     "language": "Go",
     "license": "MIT",
     "about": "This library defines the structures in the output of the THOR APT Forensic Scanner. Use it to:\n\n- generate schemas for THOR JSON logs and the THOR audit trail\n- parse these formats into Go structures\n- convert JSON logs into text logs"
-  },
-  {
-    "id": "iocs",
-    "name": "iocs",
-    "description": "Indicators of compromise from to analysis and research by Nextron Threat Research team",
-    "tags": [
-      "ioc",
-      "threat-hunting"
-    ],
-    "status": "active",
-    "github": "https://github.com/NextronSystems/iocs",
-    "org": "NextronSystems",
-    "stars": 26,
-    "updatedAt": "2026-11-26T11:42:07Z",
-    "language": "Python",
-    "docs": "https://www.nextron-systems.com/blog/",
-    "about": "The following repository contains indicators of compromise related to analysis and research by Nextron Threat Research team\n\n- [Peach-Sandstorm - False Font Malware](https://github.com/NextronSystems/iocs/blob/master/reports/peach_sandstorm_false_font/readme.md)\n- [DarkPink- KamiKakaBot Malware](https://github.com/NextronSystems/iocs/blob/master/reports/dark_pink_kamikakabot/readme.md)\n- [In-Depth Analysis of Lynx Ransomware](https://github.com/NextronSystems/iocs/blob/master/reports/lynx_ransomware/readme.md)\n- [Katz Stealer Threat Analysis](https://github.com/NextronSystems/iocs/blob/master/reports/katz_stealer/readme.md)\n- [Plague Linux PAM Backdoor Threat Analysis](https://github.com/NextronSystems/iocs/blob/master/reports/plague_backdoor/readme.md)\n- [APT36 Sindoor dropper](https://github.com/NextronSystems/iocs/blob/master/reports/sindoor_dropper/readme.md)\n- [WHQL-signed Windows kernel drivers](https://github.com/NextronSystems/iocs/blob/master/reports/whql-signed/readme.md)\n- [Bootkits](https://github.com/NextronSystems/iocs/blob/master/reports/bootkits/readme.md)\n- [SSH Hijack](https://github.com/NextronSystems/iocs/blob/master/reports/sshhijack/readme.md)\n- [clamp4js npm dropper (clampony / safeclamp3 campaign)](https://github.com/NextronSystems/iocs/blob/master/reports/clamp4js/README.md)"
   },
   {
     "id": "nextron-helper-scripts",
@@ -320,7 +353,7 @@
     "github": "https://github.com/NextronSystems/nextron-helper-scripts",
     "org": "NextronSystems",
     "stars": 48,
-    "updatedAt": "2026-11-11T23:28:31Z",
+    "updatedAt": "2026-12-11T16:48:16Z",
     "language": "PowerShell",
     "about": "Public tools, scripts or code snippets that can help when working with our products"
   },

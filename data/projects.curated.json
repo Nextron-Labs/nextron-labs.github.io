@@ -400,6 +400,32 @@
     },
     "thor2timesketch": {
       "description": "thor2ts converts THOR logs into the format Timesketch expects. Put THOR findings on a shared timeline next to other forensic data and investigate them together as a team."
+    },
+    "looks-like-work": {
+      "name": "Looks Like Work",
+      "description": "A field guide to phishing disguised as everyday work, for everyone outside IT. 13 documented examples, a 10-minute interactive tour and a printable one-page handout, in English, German, French and Spanish, ready to adapt with your own reporting contacts.",
+      "tags": [
+        "phishing",
+        "awareness",
+        "training"
+      ],
+      "docs": "https://nextron-labs.github.io/looks-like-work/",
+      "docsLabel": "Open the guide",
+      "screenshot": "/images/projects/looks-like-work-start.webp",
+      "gallery": [
+        {
+          "src": "/images/projects/gallery/looks-like-work/tour.webp",
+          "caption": "A stop on the interactive tour: the shared file that asks you to sign in"
+        },
+        {
+          "src": "/images/projects/gallery/looks-like-work/example-clickfix.webp",
+          "caption": "An annotated example: the fake human check that wants you to run a command"
+        },
+        {
+          "src": "/images/projects/gallery/looks-like-work/handout.webp",
+          "caption": "The printable one-page handout"
+        }
+      ]
     }
   },
   "categories": {
@@ -449,6 +475,7 @@
       "surface-watch"
     ],
     "Guides": [
+      "looks-like-work",
       "nextron-helper-scripts",
       "scanning-containers",
       "guides",

@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-strong)] px-5 py-3 text-sm text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
               >
                 <BookOpen className="h-4 w-4" />
-                Documentation
+                {project.docsLabel ?? "Documentation"}
               </a>
             )}
           </div>

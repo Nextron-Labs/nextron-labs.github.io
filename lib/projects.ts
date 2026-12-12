@@ -14,6 +14,8 @@ export interface Project {
   status: ProjectStatus
   github?: string
   docs?: string
+  /** Text of the docs button, for links that are not documentation. Default: "Documentation". */
+  docsLabel?: string
   download?: string
   screenshot?: string
   language?: string
@@ -84,7 +86,7 @@ export const CATEGORY_BLURBS: Record<string, string> = {
   AI: "Benchmarks, skills and LLM-driven workflows for security work.",
   Integrations: "Connectors that bring THOR and Thunderstorm into other platforms.",
   Simulation: "Tools that emulate attacker activity and watch exposure.",
-  Guides: "Scripts and walkthroughs for specific deployment scenarios.",
+  Guides: "Field guides, walkthroughs and scripts for specific scenarios.",
   Libraries: "Small Go building blocks extracted from our products.",
   Tools: "Everything else that came out of the lab.",
 }
