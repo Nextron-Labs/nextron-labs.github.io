@@ -4,7 +4,7 @@ date: 2026-12-22
 summary: "How THOR Cloud, Management Center and Analysis Cockpit fit together, and how scanning all systems first helps you find the affected ones faster in an incident."
 author: "Florian Roth"
 tags: [incident-response, compromise-assessment, thor, thor-cloud, dfir]
-titleImage: /images/blog/compromise-assessment-title.png
+titleImage: /images/blog/compromise-assessment-title.jpg
 ---
 
 In 2012 I walked into a digital forensics lab and found two dozen external hard drives on a table. Each of them held one or more disk images of systems that were possibly compromised. The team could process a few of these images per week.
