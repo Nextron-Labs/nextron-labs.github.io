@@ -5,7 +5,6 @@ summary: "Starting from a report by 360, we found nine more Kimsuky-linked short
 author: "Gameel Ali"
 tags: [thor, kimsuky, apt, lnk, malware-analysis, threat-hunting]
 titleImage: /images/blog/kimsuky-thor-title.png
-draft: true
 ---
 
 In its [recent report on Kimsuky](https://mp.weixin.qq.com/s/rfYtgzO3WdO1AQ_vBBA6iQ), 360 Advanced Threat Research Institute described an attack that starts with a fake bank record and ends with a remote control tool hiding inside Microsoft Edge. Kimsuky, which 360 tracks as APT-C-55, is a North Korea-linked group with a long record of targeting South Korea.
