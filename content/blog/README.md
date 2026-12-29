@@ -91,6 +91,32 @@ rest is up to the text:
   > Scan the mounted image with the Forensic Lab license.
   ```
 
+## Let readers follow your steps
+
+Readers trust a result more if they can check it themselves. If a post describes a search or a lookup, link to it:
+
+- **Link to the search, not only to the service.** Put the link next to the query, for example
+  `[Run it in Hunt.io ↗](https://portal.hunt.io/...)`, and still show the query in a code block. It stays useful when
+  the link stops working.
+- **Link what you name:** our rules to Valhalla, file hashes to VirusTotal, servers to the service where you found them.
+- **Test every link** in a private window. If readers have to sign in, say so. If a page does not exist, such as a hash
+  that VirusTotal does not know, leave the link out.
+- **Give the date of the search**, because the results change.
+- **Never link to an attacker's server.** Write its address as `203.0.113[.]7` and link to a lookup page instead. Don't
+  link directly to files that contain a victim's data.
+
+| Service | Address |
+| --- | --- |
+| Hunt.io, server | `https://portal.hunt.io/ip/<IP>` |
+| Hunt.io, search in captured files | `https://portal.hunt.io/attackcapture/code-search?q=<QUERY>&run=true` |
+| Hunt.io, SQL | `https://portal.hunt.io/sql?sql=<QUERY>` |
+| Censys, search | `https://platform.censys.io/search?q=<QUERY>` |
+| VirusTotal, file | `https://www.virustotal.com/gui/file/<SHA-256>` |
+| VirusTotal, THOR matches of a file | `https://www.virustotal.com/gui/file/<SHA-256>/community` |
+| Valhalla, rule | `https://valhalla.nextron-systems.com/info/rule/<RULE_NAME>` |
+
+`<QUERY>` has to be URL-encoded: a space becomes `%20`, a quotation mark `%22`.
+
 ## Images, Markdown and preview
 
 - **Images** go in `public/images/blog/` and are linked as `/images/blog/...`. They are resized automatically,
