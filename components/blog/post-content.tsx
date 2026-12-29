@@ -4,15 +4,28 @@ import Markdown from "react-markdown"
 import rehypeHighlight from "rehype-highlight"
 import rehypeSlug from "rehype-slug"
 import remarkGfm from "remark-gfm"
+import { rehypeFigures, rehypeTableOfContents, remarkCallouts } from "@/lib/post-markdown"
 import { getImageSize } from "@/lib/projects"
 
-/** Renders the Markdown body of a post: GitHub-flavoured (tables, task lists), with highlighted code blocks. */
-export function PostContent({ content, slug }: { content: string; slug: string }) {
+interface PostContentProps {
+  content: string
+  slug: string
+  /** Long posts get a table of contents after the introduction. */
+  tableOfContents?: boolean
+}
+
+/** Renders the Markdown body of a post: GitHub-flavoured (tables, task lists, callouts), with highlighted code blocks. */
+export function PostContent({ content, slug, tableOfContents = false }: PostContentProps) {
   return (
     <div className="prose-lab prose-post">
       <Markdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSlug, rehypeHighlight]}
+        remarkPlugins={[remarkGfm, remarkCallouts]}
+        rehypePlugins={[
+          rehypeSlug,
+          rehypeHighlight,
+          rehypeFigures,
+          ...(tableOfContents ? [rehypeTableOfContents] : []),
+        ]}
         components={{
           // The page title is the only h1.
           h1: ({ id, children }) => <h2 id={id}>{children}</h2>,
@@ -43,7 +56,18 @@ export function PostContent({ content, slug }: { content: string; slug: string }
             if (!size) {
               throw new Error(`Blog post "${slug}": image ${src} not found; put it in public/images/blog/`)
             }
-            return <Image src={src} alt={alt} title={title} {...size} sizes="(min-width: 800px) 720px, 100vw" />
+            // Only images that fill the wide column leave the text column, see .prose-post in globals.css.
+            const wide = size.width >= 860 ? "" : undefined
+            return (
+              <Image
+                src={src}
+                alt={alt}
+                title={title}
+                {...size}
+                data-wide={wide}
+                sizes={wide === undefined ? "(min-width: 728px) 680px, 100vw" : "(min-width: 960px) 860px, 100vw"}
+              />
+            )
           },
         }}
       >

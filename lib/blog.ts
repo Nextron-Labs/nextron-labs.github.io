@@ -16,8 +16,12 @@ export interface BlogPost {
   content: string
   titleImage?: string
   draft: boolean
+  words: number
   readingMinutes: number
 }
+
+/** What the overview page and the related posts need: everything except the text. */
+export type BlogPostSummary = Omit<BlogPost, "content">
 
 /** README.md and files starting with "_" are not posts. */
 function isPostFile(name: string): boolean {
@@ -48,6 +52,8 @@ function readPost(fileName: string): BlogPost {
     fail('missing or invalid date: use "date: 2026-12-15"')
   }
 
+  const words = content.split(/\s+/).filter(Boolean).length
+
   if (data.tags !== undefined && !Array.isArray(data.tags)) fail('tags must be a list: "tags: [yara, thor]"')
 
   return {
@@ -60,7 +66,8 @@ function readPost(fileName: string): BlogPost {
     content,
     titleImage: data.titleImage || undefined,
     draft: data.draft === true,
-    readingMinutes: Math.max(1, Math.round(content.split(/\s+/).length / 220)),
+    words,
+    readingMinutes: Math.max(1, Math.round(words / 220)),
   }
 }
 
@@ -85,4 +92,13 @@ export function getBlogPosts(): BlogPost[] {
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return getBlogPosts().find((post) => post.slug === slug)
+}
+
+/** The posts that share the most tags with this one; newer posts win a tie and fill up the list. */
+export function getRelatedPosts(post: BlogPost, count: number): BlogPost[] {
+  const sharedTags = (other: BlogPost) => other.tags.filter((tag) => post.tags.includes(tag)).length
+  return getBlogPosts()
+    .filter(({ slug }) => slug !== post.slug)
+    .sort((a, b) => sharedTags(b) - sharedTags(a))
+    .slice(0, count)
 }

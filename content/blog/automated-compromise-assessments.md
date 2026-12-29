@@ -38,7 +38,9 @@ None of these requires that something happens during the scan. It also doesn't m
 
 THOR is a portable scanner, and you can roll it out with your own scripts. In an incident, however, you don't want to spend the first day on scripts, license files and log collection. We offer two platforms that take care of this.
 
-**THOR Cloud** needs no server and no agent. You create an account, set up a scan campaign and run a small launcher on the endpoints, by hand, with your software distribution or through the live response function of your EDR. The launcher downloads the scanner, runs the scan and removes itself and the scanner when it's done. That works for a single laptop and for thousands of endpoints, as long as you have a way to distribute the launcher.
+**THOR Cloud** needs no server and no agent. You create an account, set up a scan campaign and run a small launcher on the endpoints, by hand, with your software distribution or through the live response function of your EDR.
+
+The launcher downloads the scanner, runs the scan and removes itself and the scanner when it's done. That works for a single laptop and for thousands of endpoints, as long as you have a way to distribute the launcher.
 
 **Management Center** is an appliance in your own network. A lightweight agent for Windows, Linux, macOS and AIX stays on the endpoints, and THOR runs on demand or on a schedule. A single instance controls up to 25,000 endpoints. You also get the response functions that you need after a finding: a remote console, file and memory collection, and playbooks, for example to isolate a system.
 
@@ -52,7 +54,9 @@ THOR is a portable scanner, and you can roll it out with your own scripts. In an
 | After a finding | Webhooks and an API to trigger the next step | Remote console, evidence collection and response playbooks |
 | Good fit | An incident that started this morning, external sites, service providers | Large or restricted networks, continuous assessments |
 
-My advice is simple. If you have an incident today and nothing is in place, use THOR Cloud. If you want to assess your whole network regularly and keep everything on-premises, use Management Center. Some systems will not fit either of them. For ESXi hosts and Citrix appliances, there are [THOR Thunderstorm](https://www.nextron-systems.com/thor-thunderstorm/) collectors that send files to a scan service. Disk images and backups can be mounted and scanned on a workstation with a Forensic Lab license.
+My advice is simple. If you have an incident today and nothing is in place, use THOR Cloud. If you want to assess your whole network regularly and keep everything on-premises, use Management Center.
+
+Some systems will not fit either of them. For ESXi hosts and Citrix appliances, there are [THOR Thunderstorm](https://www.nextron-systems.com/thor-thunderstorm/) collectors that send files to a scan service. Disk images and backups can be mounted and scanned on a workstation with a Forensic Lab license.
 
 ## The first scan is work, the second one much less
 
@@ -60,7 +64,9 @@ People who run THOR on a large network for the first time are often surprised by
 
 With a handful of systems, you can review that in the THOR Cloud reports. You filter the events, open the ones with the highest scores, and add known noise to a false positive filter set so that it's suppressed in future scans.
 
-With hundreds or thousands of systems, you need something else, and that's what **Analysis Cockpit** is for. It collects the results of all scans and lets you group similar findings into cases. Let's say the same backup script triggers a rule on 800 servers. That's one case, not 800 findings. You assess it once, mark it as a legitimate anomaly, and it becomes part of your baseline. When the next scan reports the script again, it goes to the existing case and no analyst has to look at it.
+With hundreds or thousands of systems, you need something else, and that's what **Analysis Cockpit** is for. It collects the results of all scans and lets you group similar findings into cases.
+
+Let's say the same backup script triggers a rule on 800 servers. That's one case, not 800 findings. You assess it once, mark it as a legitimate anomaly, and it becomes part of your baseline. When the next scan reports the script again, it goes to the existing case and no analyst has to look at it.
 
 What's left is the part that you want to see: findings that are new, and findings that only exist on one or two systems. An odd service that exists on every server is probably part of somebody's software package. The same kind of service on just two servers is where I'd start.
 

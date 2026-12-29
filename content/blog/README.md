@@ -68,6 +68,27 @@ draft: true
    stops the build with a message naming the file, and the website stays as it was until that is fixed.
 4. **Is the file name right?** It has to end in `.md` or `.mdx`. This README and files starting with `_` are ignored.
 
+## Make it easy to read
+
+The layout takes care of text size, line length, the table of contents (posts over 1,500 words) and "Read next". The
+rest is up to the text:
+
+- **Title:** say what the reader will learn. It is the most-read line of the post.
+- **Introduction:** two to four short paragraphs before the first heading. Give the main result right away.
+- **Paragraphs:** one idea each, three to five lines, about 60 words. Split longer ones.
+- **Headings:** `##` for sections, `###` below them, without skipping a level. The table of contents shows the `##`
+  headings, so they should say what the section contains.
+- **Captions:** put one line in italics directly below an image: `*Figure 1. What it shows.*`
+- **Links:** link to our other posts and projects where they help the reader.
+- **Tags:** reuse the ones on the blog page. Tags that at least two posts share become a filter there.
+- **Callouts:** for the one or two things nobody should miss. They work as on GitHub, with `NOTE`, `TIP`, `IMPORTANT`,
+  `WARNING` or `CAUTION`:
+
+  ```markdown
+  > [!TIP]
+  > Scan the mounted image with the Forensic Lab license.
+  ```
+
 ## Images, Markdown and preview
 
 - **Images** go in `public/images/blog/` and are linked as `/images/blog/...`. They are resized automatically.

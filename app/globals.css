@@ -119,6 +119,7 @@
    heading-hero   home hero only                64 → 136px
    heading-1      page title (h1)               48 → 72px
    heading-2      section title (h2)            40 → 60px
+   heading-post   title of a blog post          36 → 52px
    heading-3      subsection, large panels      30 → 36px
    title          card and list titles          22px
    lead           intro paragraph               17 → 19px
@@ -150,6 +151,12 @@
   font-size: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
   line-height: 1;
   text-wrap: pretty;
+}
+@utility heading-post {
+  @apply font-display;
+  font-size: clamp(2.25rem, 1.75rem + 2.1vw, 3.25rem);
+  line-height: 1.06;
+  text-wrap: balance;
 }
 @utility heading-3 {
   @apply font-display;
@@ -441,22 +448,164 @@
   color: var(--color-fg-muted);
 }
 
-/* Elements that only blog posts use (components/blog/post-content.tsx) */
+/* Blog posts (components/blog/post-content.tsx). Set for long reading: 18px text with a line height of 1.7 in a
+   680px column gives about 70 characters per line. */
+.prose-post {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.prose-post > * + * {
+  margin-top: 1.25em;
+}
 .prose-post :is(h2, h3, h4) {
   color: var(--color-fg);
   line-height: 1.2;
   scroll-margin-top: 6rem;
+  text-wrap: balance;
 }
 .prose-post h2 {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   font-weight: 600;
   letter-spacing: -0.03em;
-  margin-top: 1.6em;
+  margin-top: 2em;
 }
 .prose-post h3 {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 600;
-  margin-top: 1.8em;
+  letter-spacing: -0.015em;
+  margin-top: 1.9em;
+}
+.prose-post :is(h2, h3, h4) + * {
+  margin-top: 0.8em;
+}
+.prose-post blockquote {
+  color: var(--color-fg-soft);
+}
+
+/* Images and tables may be wider than the text: small labels and many columns need the room. */
+@media (min-width: 960px) {
+  .prose-post > :is(.prose-table, .figure:has([data-wide]), .figure:has([data-wide]) + .figure-caption) {
+    margin-inline: -90px;
+  }
+}
+.prose-post .figure {
+  margin-top: 2em;
+}
+.prose-post .figure-caption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-fg-muted);
+}
+.prose-post .figure-caption em {
+  font-style: normal;
+}
+.prose-post :is(.figure:not(:has(+ .figure-caption)), .figure-caption, .prose-table) + * {
+  margin-top: 2em;
+}
+
+/* Callout boxes: > [!NOTE], [!TIP], [!IMPORTANT], [!WARNING] and [!CAUTION], as on GitHub */
+.prose-post .callout {
+  --callout: var(--color-accent);
+  margin-block: 2em;
+  padding: 1.1rem 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--callout) 28%, transparent);
+  border-left: 3px solid var(--callout);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--callout) 7%, transparent);
+}
+.prose-post :is(.callout-warning, .callout-caution) {
+  --callout: #f0a8a0;
+}
+.prose-post .callout > * + * {
+  margin-top: 0.6em;
+}
+.prose-post .callout-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--callout);
+}
+
+/* Table of contents: open on wide screens, folded on phones */
+.prose-post .toc {
+  margin-block: 2.5em;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-panel) 80%, transparent);
+}
+.prose-post .toc-wide {
+  display: none;
+  padding: 1.35rem 1.5rem 1.1rem;
+}
+.prose-post .toc-folded {
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .prose-post .toc-wide {
+    display: block;
+  }
+  .prose-post .toc-folded {
+    display: none;
+  }
+}
+.prose-post .toc-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+.prose-post summary.toc-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-highlight);
+}
+.prose-post summary.toc-title::-webkit-details-marker {
+  display: none;
+}
+.prose-post summary.toc-title::after {
+  content: "+";
+  font-size: 1.25rem;
+}
+.prose-post details[open] > summary.toc-title::after {
+  content: "\2212";
+}
+.prose-post .toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.prose-post .toc-wide .toc-list {
+  columns: 2;
+  column-gap: 2rem;
+  margin: 0.6rem 0 0;
+}
+.prose-post .toc-list li {
+  break-inside: avoid;
+}
+.prose-post .toc-list a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-fg-soft);
+  text-decoration: none;
+}
+.prose-post .toc-wide .toc-list a {
+  min-height: 2.125rem;
+  padding-block: 0.3rem;
+}
+.prose-post .toc-list a:hover {
+  color: var(--color-highlight);
 }
 .prose-post h4 {
   font-weight: 600;

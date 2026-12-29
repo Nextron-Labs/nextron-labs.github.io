@@ -14,15 +14,23 @@ draft: false
 
 On December 22, 2026, JPCERT/CC published [an analysis by Shusei Tomonaga](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) of attacks in which AI agents exploit NemesIIS (CVE-2026-142748), a remote code execution vulnerability in IIS servers with ASP.NET Framework. The report reconstructs an intrusion that took less than five hours, from reconnaissance to the removal of traces. It also lists two attacker IP addresses.
 
-That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io, which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80. We analyzed Hunt.io's copy of the largest one, on port 443. Hunt.io lists 357 files there, but its download contains only 259. We exported the missing files from Hunt.io one by one, so our results cover 316 files. The rest are mostly files that Hunt.io had unpacked from archives, which we did not count separately; six have no content. The directory contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline. Hunt.io also led us to [four related IP addresses](#finding-related-servers-with-huntio).
+That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io, which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80.
+
+We analyzed Hunt.io's copy of the largest one, on port 443. Hunt.io lists 357 files there, but its download contains only 259. We exported the missing files from Hunt.io one by one, so our results cover 316 files. The rest are mostly files that Hunt.io had unpacked from archives, which we did not count separately; six have no content.
+
+The directory contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline. Hunt.io also led us to [four related IP addresses](#finding-related-servers-with-huntio).
 
 According to the agent's records, it broke into a company's web server on December 10, two days after Microsoft released the patch. It gained SYSTEM rights, stole a service account password and reached production database backups.
 
-The directory allowed us to test THOR against the toolkit of a real AI-driven attack. The download is an early snapshot and does not contain the later scripts. The files we exported separately do: they include the scripts used to split the database backup, download it in parts, restore it and clean up afterwards. This article follows the attack through seven stages and shows what THOR detected along the way. The attack steps come from the agent's own records and the JPCERT/CC timeline and were not verified on a victim system. Victim details are redacted.
+The directory allowed us to test THOR against the toolkit of a real AI-driven attack. The download is an early snapshot and does not contain the later scripts. The files we exported separately do: they include the scripts used to split the database backup, download it in parts, restore it and clean up afterwards.
+
+This article follows the attack through seven stages and shows what THOR detected along the way. The attack steps come from the agent's own records and the JPCERT/CC timeline and were not verified on a victim system. Victim details are redacted.
 
 ## THOR coverage at a glance
 
-We ran two deep scans with THOR 11 and the same signatures: one of the 259 files in the download and one of the files it lacks. Together they reported 69 findings from 108 different rules, with detections in all seven stages. THOR flagged 48 of the 98 files in the attack kit and 56 of the 316 files as a whole. We repeated both scans with signatures from December 10, the day of the attack. They already detected 52 of the 56 files. The other four are side files in the exploit folder, such as the license, which now match on the folder name.
+We ran two deep scans with THOR 11 and the same signatures: one of the 259 files in the download and one of the files it lacks. Together they reported 69 findings from 108 different rules, with detections in all seven stages. THOR flagged 48 of the 98 files in the attack kit and 56 of the 316 files as a whole.
+
+We repeated both scans with signatures from December 10, the day of the attack. They already detected 52 of the 56 files. The other four are side files in the exploit folder, such as the license, which now match on the folder name.
 
 THOR detected the exploit, the shells and the credential theft tools completely. The gaps were in the later stages: it flagged 15 of 35 files in discovery, 9 of 23 in exfiltration and 3 of 12 in cleanup. The 23 later scripts that THOR flagged are all warnings, and 13 of them matched only generic rules for suspicious file paths. Figure 1 shows the results by stage.
 
@@ -34,7 +42,11 @@ THOR detected the exploit, the shells and the credential theft tools completely.
 
 The operator used DeepSeek Harness (`dsh`), an agent framework, with a penetration testing plugin. JPCERT/CC names a different tool, Strix with DeepSeek V4 Pro. Strix was installed on this server too, but the two Strix runs in our copy date from December 8 and had other targets. The records of this intrusion are in the database of the `dsh` plugin.
 
-That database covers 15 targets between December 8 and 10. Each target has an objective, typically a web shell followed by data export, and an authorization field that is empty in every case. A main agent splits each target into tasks and passes them to sub-agents, which write their results back to the database. Its instructions forbid dictionary attacks and bulk scanning. JPCERT/CC describes two later scripts, `scram.ps1` and `scram2.ps1`, as brute-force attacks on database servers. Both try only three logins on each of six servers, and the agent's records say that all of them were rejected. The agent can switch between a direct connection, residential proxies and Tor when a target blocks it.
+That database covers 15 targets between December 8 and 10. Each target has an objective, typically a web shell followed by data export, and an authorization field that is empty in every case.
+
+A main agent splits each target into tasks and passes them to sub-agents, which write their results back to the database. Its instructions forbid dictionary attacks and bulk scanning.
+
+JPCERT/CC describes two later scripts, `scram.ps1` and `scram2.ps1`, as brute-force attacks on database servers. Both try only three logins on each of six servers, and the agent's records say that all of them were rejected. The agent can switch between a direct connection, residential proxies and Tor when a target blocks it.
 
 The task for the NemesIIS attack shows how the work was divided. The operator supplied the exploit and the agent planned the rest (translated from Chinese, shortened and redacted):
 
@@ -68,7 +80,9 @@ THOR detected both files. Two generic web shell rules matched `up.aspx` on its b
 
 ## Privilege escalation
 
-The application pool account could not write to the website folder, and the server had no outbound internet access. The agent worked around both: it encoded PrintSpoofer, a public tool from 2020, as base64, sent it through the exploit in parts, and rebuilt it on disk with PowerShell. The account held `SeImpersonatePrivilege`, which PrintSpoofer combines with the print spooler service to obtain SYSTEM rights, after which the agent could write to the website folder and place the web shell.
+The application pool account could not write to the website folder, and the server had no outbound internet access. The agent worked around both: it encoded PrintSpoofer, a public tool from 2020, as base64, sent it through the exploit in parts, and rebuilt it on disk with PowerShell.
+
+The account held `SeImpersonatePrivilege`, which PrintSpoofer combines with the print spooler service to obtain SYSTEM rights, after which the agent could write to the website folder and place the web shell.
 
 THOR detected PrintSpoofer in several forms: as an executable, as a renamed copy called `NUL`, inside a gzip file, and as base64 text. Four of the seven base64 parts matched on their own. THOR missed the copies that were compressed first and then encoded as base64. The rule that matched the executable, `HKTL_PrintSpoofer_Jun20_1`, dates from 2020.
 
@@ -76,7 +90,9 @@ The JPCERT/CC timeline describes the gzip file `ps.exe.gz` as PsExec. In our cop
 
 ## Credential theft
 
-The agent ran a renamed copy of Mimikatz (Figure 4) to dump the SAM, cached domain logons and LSA secrets, and tried Kerberoasting with Rubeus, which the domain controller refused. It also tried to crack the hash of the local administrator with Hashcat, without success. None of this produced access to another system. The password that did came from the server's own configuration: as SYSTEM, `appcmd.exe` returned the application pool account's password in plain text, because IIS stores it in a reversible form for administrators.
+The agent ran a renamed copy of Mimikatz (Figure 4) to dump the SAM, cached domain logons and LSA secrets, and tried Kerberoasting with Rubeus, which the domain controller refused. It also tried to crack the hash of the local administrator with Hashcat, without success.
+
+None of this produced access to another system. The password that did came from the server's own configuration: as SYSTEM, `appcmd.exe` returned the application pool account's password in plain text, because IIS stores it in a reversible form for administrators.
 
 ![Batch file that runs Mimikatz](/images/blog/thor-ai-operator-figure-04.png)
 
@@ -96,19 +112,27 @@ According to the records, administrative access was denied, and the SQL servers 
 
 One share contained production PostgreSQL backups. The agent read the backup logs and manifest, then searched a schema export for roles and passwords. By the end of this stage, it knew which file to take, where it was stored and how large it was.
 
-This is the stage in which THOR missed the most files. In the download, it flagged 3 of the 15: `smb2.bat`, which starts a PowerShell script, `run_pgc.bat`, which runs the search for backups, and `noPac.exe`, a failed download that matched only on its file name. It did not flag `smb.bat` from Figure 5 or nine other batch files. They consist of built-in commands such as `net use`, `dir` and `type`, which administrators use in their own scripts. The remaining two files are `plink.exe`, a legitimate SSH client, and a small text file that marks the target as reachable.
+This is the stage in which THOR missed the most files. In the download, it flagged 3 of the 15: `smb2.bat`, which starts a PowerShell script, `run_pgc.bat`, which runs the search for backups, and `noPac.exe`, a failed download that matched only on its file name.
+
+It did not flag `smb.bat` from Figure 5 or nine other batch files. They consist of built-in commands such as `net use`, `dir` and `type`, which administrators use in their own scripts. The remaining two files are `plink.exe`, a legitimate SSH client, and a small text file that marks the target as reachable.
 
 We have since written [new rules](#new-rules) based on these scripts. They are not included in the results in this article.
 
-Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. According to the agent's records, no login succeeded. THOR flagged 12 of the 20, including all versions of that client and the login tests. One of the 12, `chk.bat`, matched only on its name. The rule that matched the first login tests, `SUSP_PS1_Reverse_Shell_Jun22`, describes reverse shells, but these scripts only connect to databases.
+Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. According to the agent's records, no login succeeded.
+
+THOR flagged 12 of the 20, including all versions of that client and the login tests. One of the 12, `chk.bat`, matched only on its name. The rule that matched the first login tests, `SUSP_PS1_Reverse_Shell_Jun22`, describes reverse shells, but these scripts only connect to databases.
 
 ## Exfiltration
 
-The agent exported two database schema files and began copying a full database backup. It did this through the web shell, in 8 MB parts, so the data left over ordinary web requests to the victim's own website. One script (Figure 6) reads a range of the backup file on the server; a second, on the attacker's side, requests each range and reassembles it. The agent's records describe the copy as still running and do not say whether it was completed.
+The agent exported two database schema files and began copying a full database backup. It did this through the web shell, in 8 MB parts, so the data left over ordinary web requests to the victim's own website.
+
+One script (Figure 6) reads a range of the backup file on the server; a second, on the attacker's side, requests each range and reassembles it. The agent's records describe the copy as still running and do not say whether it was completed.
 
 The JPCERT/CC timeline covers the hours that followed. It lists a script for restoring the backup on the attacker's server, large-scale data exfiltration, the extraction of specific database tables and, finally, cleanup scripts. JPCERT/CC notes that it is unclear whether every file was used.
 
-The files we exported separately include these scripts. They show that the agent changed its method: instead of reading the backup through the web shell, it copied the file to the folder of a public website, first as a whole and then in eight slices for the attacker's server to download. Other scripts restore the backup on the attacker's server and extract individual table files from it. The scripts show what the agent prepared, not that every step succeeded. Even so, the full database should be considered exposed.
+The files we exported separately include these scripts. They show that the agent changed its method: instead of reading the backup through the web shell, it copied the file to the folder of a public website, first as a whole and then in eight slices for the attacker's server to download.
+
+Other scripts restore the backup on the attacker's server and extract individual table files from it. The scripts show what the agent prepared, not that every step succeeded. Even so, the full database should be considered exposed.
 
 ![PowerShell script that reads the backup in parts](/images/blog/thor-ai-operator-figure-06.png)
 
@@ -124,7 +148,9 @@ THOR flagged three of them, all batch files that only start another script. The 
 
 ## Follow-on malware
 
-The agent's instructions also cover what to do after a successful break-in. They tell it to download a Linux or Windows payload from `wiki.awscloud[.]vip`, run it without a visible window and confirm that the new machine has connected to the operator's control server. The Windows payload consists of `agent.exe` and `pcyyb_sdk_dll.dll`, which must be in the same folder. This suggests DLL side-loading, but we could not obtain the files to confirm it. The records for this intrusion do not show that the payloads were used.
+The agent's instructions also cover what to do after a successful break-in. They tell it to download a Linux or Windows payload from `wiki.awscloud[.]vip`, run it without a visible window and confirm that the new machine has connected to the operator's control server.
+
+The Windows payload consists of `agent.exe` and `pcyyb_sdk_dll.dll`, which must be in the same folder. This suggests DLL side-loading, but we could not obtain the files to confirm it. The records for this intrusion do not show that the payloads were used.
 
 ## Finding related servers with Hunt.io
 
@@ -144,7 +170,9 @@ On December 25, Hunt.io returned open directories on five IP addresses:
 - `103.213.248[.]154`
 - `103.213.248[.]209`
 
-The ID file has the same hash and modification time on all five, and the directories are nearly identical. The agent's records explain why. They describe `.178` and `.154` as secondary addresses of the agent's own machine, `.46` as its default address for outgoing connections and `.100` as another local source address. These four addresses therefore belong to one server. `.209` does not appear in the records, but the matching ID suggests that it belongs to the same server.
+The ID file has the same hash and modification time on all five, and the directories are nearly identical. The agent's records explain why. They describe `.178` and `.154` as secondary addresses of the agent's own machine, `.46` as its default address for outgoing connections and `.100` as another local source address.
+
+These four addresses therefore belong to one server. `.209` does not appear in the records, but the matching ID suggests that it belongs to the same server.
 
 ## Attack timeline
 

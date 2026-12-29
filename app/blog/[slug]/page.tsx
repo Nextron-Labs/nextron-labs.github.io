@@ -6,8 +6,11 @@ import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { PostContent } from "@/components/blog/post-content"
 import { PageBackdrop } from "@/components/page-backdrop"
-import { getBlogPost, getBlogPosts } from "@/lib/blog"
+import { getBlogPost, getBlogPosts, getRelatedPosts } from "@/lib/blog"
 import { formatDay } from "@/lib/format"
+
+/** Posts with more words than this get a table of contents. */
+const LONG_POST_WORDS = 1500
 
 interface PostPageProps {
   params: Promise<{ slug: string }>
@@ -39,67 +42,105 @@ export default async function PostPage({ params }: PostPageProps) {
   const post = getBlogPost((await params).slug)
   if (!post) notFound()
 
+  const related = getRelatedPosts(post, 2)
   const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties
 
   return (
     <article className="relative isolate">
       <PageBackdrop position="50% 10%" />
-      <div className="mx-auto max-w-3xl px-4 pb-12 pt-32 sm:px-6">
+      {/* 680px of text: about 70 characters per line. Images and tables may be wider, see .prose-post. */}
+      <div className="mx-auto max-w-[728px] px-4 pb-12 pt-32 sm:px-6">
         <Link
           href="/blog"
-          className="rise group inline-flex items-center gap-2 rounded-full border border-line bg-black/40 px-3.5 py-1.5 text-sm text-fg-soft transition-colors hover:border-highlight/40 hover:text-highlight"
+          className="rise group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-black/40 px-4 text-sm text-fg-soft transition-colors hover:border-highlight/40 hover:text-highlight"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           All posts
         </Link>
 
-        <header className="mt-10">
-          <p className="rise meta text-fg-muted" style={delay(60)}>
-            <time dateTime={post.date}>{formatDay(post.date)}</time>
-            {post.author && ` · ${post.author}`} · {post.readingMinutes} min read
-            {post.draft && <span className="text-brand"> · Draft, not published</span>}
-          </p>
-          <h1
-            className="rise mt-4 heading-2"
-            style={delay(120)}
-          >
+        <header className="mt-8">
+          <h1 className="rise heading-post" style={delay(60)}>
             {post.title}
           </h1>
           {post.summary && (
-            <p className="rise mt-6 lead text-fg-soft" style={delay(180)}>
+            <p className="rise mt-6 lead text-fg-soft" style={delay(120)}>
               {post.summary}
             </p>
           )}
-          {post.tags.length > 0 && (
-            <ul className="rise mt-6 flex flex-wrap gap-2" style={delay(240)}>
-              {post.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="chip"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
+          <p className="rise mt-6 font-mono text-caption leading-relaxed text-fg-muted" style={delay(180)}>
+            {post.author && <span className="text-fg">{post.author} · </span>}
+            <time dateTime={post.date}>{formatDay(post.date)}</time> ·{" "}
+            <span className="whitespace-nowrap">{post.readingMinutes} min read</span>
+            {post.draft && <span className="text-brand"> · Draft, not published</span>}
+          </p>
         </header>
 
         {post.titleImage && (
-          <div className="relative mt-10 aspect-video overflow-hidden rounded-2xl border border-line">
+          <div className="relative mt-10 aspect-video overflow-hidden rounded-2xl border border-line min-[960px]:-mx-[90px]">
             <Image
               src={post.titleImage}
               alt=""
               fill
               priority
-              sizes="(min-width: 800px) 720px, 100vw"
+              sizes="(min-width: 960px) 860px, 100vw"
               className="object-cover"
             />
           </div>
         )}
 
         <div className="mt-12">
-          <PostContent content={post.content} slug={post.slug} />
+          <PostContent content={post.content} slug={post.slug} tableOfContents={post.words > LONG_POST_WORDS} />
         </div>
+
+        <footer className="mt-16 border-t border-line pt-8">
+          {post.tags.length > 0 && (
+            <ul className="flex flex-wrap gap-2" aria-label="Topics">
+              {post.tags.map((tag) => (
+                <li key={tag}>
+                  <Link
+                    href={`/blog/?topic=${encodeURIComponent(tag)}`}
+                    className="chip min-h-11 px-4 hover:border-highlight/40 hover:text-highlight sm:min-h-9"
+                  >
+                    {tag}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {related.length > 0 && (
+            <section className="mt-12" aria-labelledby="related-posts">
+              <h2 id="related-posts" className="eyebrow text-brand">
+                Read next
+              </h2>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                {related.map((other) => (
+                  <Link
+                    key={other.slug}
+                    href={`/blog/${other.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel/80 transition-colors duration-500 hover:border-line-strong"
+                  >
+                    {other.titleImage && (
+                      <div className="relative aspect-video overflow-hidden">
+                        <Image
+                          src={other.titleImage}
+                          alt=""
+                          fill
+                          sizes="(min-width: 640px) 330px, 100vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+                    <div className="p-5">
+                      <p className="meta text-fg-muted">{other.readingMinutes} min read</p>
+                      <h3 className="mt-2 title transition-colors group-hover:text-highlight">{other.title}</h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </footer>
       </div>
     </article>
   )
