@@ -14,7 +14,7 @@ draft: false
 
 On December 22, 2026, JPCERT/CC published [an analysis by Shusei Tomonaga](https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html) of attacks in which AI agents exploit NemesIIS (CVE-2026-142748), a remote code execution vulnerability in IIS servers with ASP.NET Framework. The report reconstructs an intrusion that took less than five hours, from reconnaissance to the removal of traces. It also lists two attacker IP addresses.
 
-That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, in Hunt.io, which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80. We analyzed Hunt.io's copy of the largest one, on port 443. Hunt.io lists 357 files there, but its download contains only 259. We exported the missing files from Hunt.io one by one, so our results cover 316 files. The rest are mostly files that Hunt.io had unpacked from archives, which we did not count separately; six have no content. The directory contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline. Hunt.io also led us to [four related IP addresses](#finding-related-servers-with-huntio).
+That report was the starting point for our research. We looked up one of the addresses, `103.213.248[.]178`, [in Hunt.io](https://portal.hunt.io/ip/103.213.248.178), which lists four open directories captured on this server between December 3 and 11: one on port 443, one on port 8899 and two on port 80. We analyzed Hunt.io's copy of the largest one, on port 443. Hunt.io lists 357 files there, but its download contains only 259. We exported the missing files from Hunt.io one by one, so our results cover 316 files. The rest are mostly files that Hunt.io had unpacked from archives, which we did not count separately; six have no content. The directory contained the NemesIIS exploit, post-exploitation tools, scripts and the database in which an AI agent had recorded its work. Several file names match those in the JPCERT/CC timeline. Hunt.io also led us to [four related IP addresses](#finding-related-servers-with-huntio).
 
 According to the agent's records, it broke into a company's web server on December 10, two days after Microsoft released the patch. It gained SYSTEM rights, stole a service account password and reached production database backups.
 
@@ -100,7 +100,7 @@ This is the stage in which THOR missed the most files. In the download, it flagg
 
 We have since written [new rules](#new-rules) based on these scripts. They are not included in the results in this article.
 
-Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. According to the agent's records, no login succeeded. THOR flagged 12 of the 20, including all versions of that client and the login tests. One of the 12, `chk.bat`, matched only on its name. The rule that matched the first login tests, `SUSP_PS1_Reverse_Shell_Jun22`, describes reverse shells, but these scripts only connect to databases.
+Another 20 scripts for this stage are among the files we exported separately. They list the domain's user accounts, look for database servers and test logins on internal PostgreSQL servers. For this, the agent wrote its own PostgreSQL login client in PowerShell. According to the agent's records, no login succeeded. THOR flagged 12 of the 20, including all versions of that client and the login tests. One of the 12, `chk.bat`, matched only on its name. The rule that matched the first login tests, [`SUSP_PS1_Reverse_Shell_Jun22`](https://valhalla.nextron-systems.com/info/rule/SUSP_PS1_Reverse_Shell_Jun22), describes reverse shells, but these scripts only connect to databases.
 
 ## Exfiltration
 
@@ -130,7 +130,7 @@ The agent's instructions also cover what to do after a successful break-in. They
 
 The agent framework stores a random installation ID in the file `.dsh/.anonymous-user-id`. The same ID should not appear on unrelated systems, so it can link other servers to this operator.
 
-We relied on [Hunt.io](https://hunt.io) to find them. Its AttackCapture feature collects open directories from the internet and keeps copies of their files, and Code Search looks through the contents of those copies. We searched for the ID:
+We relied on [Hunt.io](https://hunt.io) to find them. Its [AttackCapture](https://hunt.io/features/attackcapture) feature collects open directories from the internet and keeps copies of their files, and Code Search looks through the contents of those copies. We searched for the ID ([run it in Hunt.io ↗](https://portal.hunt.io/attackcapture/code-search?q=content%3A%2270141a67-3f38-45db-bb70-5983a0ee66ac%22&run=true), sign-in required):
 
 ```
 content:"70141a67-3f38-45db-bb70-5983a0ee66ac"
@@ -138,11 +138,11 @@ content:"70141a67-3f38-45db-bb70-5983a0ee66ac"
 
 On December 25, Hunt.io returned open directories on five IP addresses:
 
-- `103.213.248[.]178`, the server from the JPCERT/CC report
-- `103.213.248[.]46`, which is also the reverse shell address
-- `103.213.248[.]100`
-- `103.213.248[.]154`
-- `103.213.248[.]209`
+- [`103.213.248[.]178`](https://portal.hunt.io/ip/103.213.248.178), the server from the JPCERT/CC report
+- [`103.213.248[.]46`](https://portal.hunt.io/ip/103.213.248.46), which is also the reverse shell address
+- [`103.213.248[.]100`](https://portal.hunt.io/ip/103.213.248.100)
+- [`103.213.248[.]154`](https://portal.hunt.io/ip/103.213.248.154)
+- [`103.213.248[.]209`](https://portal.hunt.io/ip/103.213.248.209)
 
 The ID file has the same hash and modification time on all five, and the directories are nearly identical. The agent's records explain why. They describe `.178` and `.154` as secondary addresses of the agent's own machine, `.46` as its default address for outgoing connections and `.100` as another local source address. These four addresses therefore belong to one server. `.209` does not appear in the records, but the matching ID suggests that it belongs to the same server.
 
@@ -174,22 +174,22 @@ The times are in UTC and come from file timestamps on the attacker's server on D
 
 | Stage | Rule | Purpose |
 |---|---|---|
-| Exploit | `EXPL_NemesIIS_Marker_Dec26` | Traces of NemesIIS exploitation |
-| Exploit | `SUSP_Exploit_Indicators_Oct25` | General characteristics of exploit code |
-| Web shell | `EXT_WEBSHELL_CSHARP_Generic` | Web shells written in C# |
-| Web shell | `EXT_WEBSHELL_ASP_Generic` | ASP web shells that run commands or write files |
-| Reverse shell | `MAL_OBFUSC_WIN_PS1_Reverse_Shell_Indicator_Aug25_2` | Obfuscated PowerShell reverse shells |
-| Privilege escalation | `HKTL_PrintSpoofer_Jun20_1` | PrintSpoofer and related tools |
-| Privilege escalation | `SUSP_MZ_DefaultStub_in_Encoded_Form` | Windows executables stored in encoded form |
-| Credential theft | `HKTL_Mimikatz_Sep16` | Mimikatz main program |
-| Credential theft | `SUSP_Mimikatz_Commands_Gen1` | Scripts that contain Mimikatz commands |
-| Credential theft | `HKTL_Rubeus` | Rubeus |
-| Lateral movement | `SUSP_BAT_PS1_Combo_Jan23_2` | Batch files that start PowerShell |
-| Discovery | `HKTL_PS1_Loader_Characteristics_Sep25_2` | Characteristics of PowerShell loaders |
-| Exfiltration | `SUSP_Small_Downloader_Script_Aug26_3` | Small scripts that download and decode data |
-| Discovery, exfiltration, cleanup | `SUSP_FilePath_ProgramData_Oct21_1` | Suspicious file paths in scripts |
+| Exploit | [`EXPL_NemesIIS_Marker_Dec26`](https://valhalla.nextron-systems.com/info/rule/EXPL_NemesIIS_Marker_Dec26) | Traces of NemesIIS exploitation |
+| Exploit | [`SUSP_Exploit_Indicators_Oct25`](https://valhalla.nextron-systems.com/info/rule/SUSP_Exploit_Indicators_Oct25) | General characteristics of exploit code |
+| Web shell | [`EXT_WEBSHELL_CSHARP_Generic`](https://github.com/Neo23x0/signature-base/blob/master/yara/gen_webshells.yar) | Web shells written in C# |
+| Web shell | [`EXT_WEBSHELL_ASP_Generic`](https://github.com/Neo23x0/signature-base/blob/master/yara/gen_webshells.yar) | ASP web shells that run commands or write files |
+| Reverse shell | [`MAL_OBFUSC_WIN_PS1_Reverse_Shell_Indicator_Aug25_2`](https://valhalla.nextron-systems.com/info/rule/MAL_OBFUSC_WIN_PS1_Reverse_Shell_Indicator_Aug25_2) | Obfuscated PowerShell reverse shells |
+| Privilege escalation | [`HKTL_PrintSpoofer_Jun20_1`](https://valhalla.nextron-systems.com/info/rule/HKTL_PrintSpoofer_Jun20_1) | PrintSpoofer and related tools |
+| Privilege escalation | [`SUSP_MZ_DefaultStub_in_Encoded_Form`](https://valhalla.nextron-systems.com/info/rule/SUSP_MZ_DefaultStub_in_Encoded_Form) | Windows executables stored in encoded form |
+| Credential theft | [`HKTL_Mimikatz_Sep16`](https://valhalla.nextron-systems.com/info/rule/HKTL_Mimikatz_Sep16) | Mimikatz main program |
+| Credential theft | [`SUSP_Mimikatz_Commands_Gen1`](https://valhalla.nextron-systems.com/info/rule/SUSP_Mimikatz_Commands_Gen1) | Scripts that contain Mimikatz commands |
+| Credential theft | [`HKTL_Rubeus`](https://valhalla.nextron-systems.com/info/rule/HKTL_Rubeus) | Rubeus |
+| Lateral movement | [`SUSP_BAT_PS1_Combo_Jan23_2`](https://valhalla.nextron-systems.com/info/rule/SUSP_BAT_PS1_Combo_Jan23_2) | Batch files that start PowerShell |
+| Discovery | [`HKTL_PS1_Loader_Characteristics_Sep25_2`](https://valhalla.nextron-systems.com/info/rule/HKTL_PS1_Loader_Characteristics_Sep25_2) | Characteristics of PowerShell loaders |
+| Exfiltration | [`SUSP_Small_Downloader_Script_Aug26_3`](https://valhalla.nextron-systems.com/info/rule/SUSP_Small_Downloader_Script_Aug26_3) | Small scripts that download and decode data |
+| Discovery, exfiltration, cleanup | [`SUSP_FilePath_ProgramData_Oct21_1`](https://valhalla.nextron-systems.com/info/rule/SUSP_FilePath_ProgramData_Oct21_1) | Suspicious file paths in scripts |
 
-Rule names describe shared code or strings and do not attribute the attack.
+Rule names describe shared code or strings and do not attribute the attack. The links lead to the rule pages in Valhalla. The two `EXT_` rules are public in signature-base.
 
 ## New rules
 
@@ -244,16 +244,18 @@ The first two IP addresses were published by JPCERT/CC. The other indicators com
 
 ### File hashes (SHA-256)
 
+The linked files are on VirusTotal.
+
 | File | SHA-256 |
 |---|---|
-| NemesIIS exploit | `db2cbc9d8b81663143a024e53104d859d5dc8e03e7eb0da8f1e45d29cc69f710` |
-| `PrintSpoofer64.exe` / `NUL` | `8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d` |
-| `ps.b64` | `32948679bc3f3697dab3207d8377426c4a48b6cdefbff58a8f46984437523401` |
+| NemesIIS exploit | [`db2cbc9d8b81663143a024e53104d859d5dc8e03e7eb0da8f1e45d29cc69f710`](https://www.virustotal.com/gui/file/db2cbc9d8b81663143a024e53104d859d5dc8e03e7eb0da8f1e45d29cc69f710) |
+| `PrintSpoofer64.exe` / `NUL` | [`8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d`](https://www.virustotal.com/gui/file/8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d) |
+| `ps.b64` | [`32948679bc3f3697dab3207d8377426c4a48b6cdefbff58a8f46984437523401`](https://www.virustotal.com/gui/file/32948679bc3f3697dab3207d8377426c4a48b6cdefbff58a8f46984437523401) |
 | `ps.exe.gz` | `1d8788a131f90591fbeb51560043e9356aa9ec709386806985aa4dd03304db4b` |
 | `up.aspx` (web shell) | `2c0d855a5ae2b8bbd3d40c82d93edc96df0750e5c8bc4364b4cd9e700aa0f26b` |
 | `sh.aspx` (from agent records) | `825d55bdd723937e985d9abbe9b9c74c0e7a969ecd83d40c62ffa58a9184ed08` |
-| `m.exe` (Mimikatz) | `61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1` |
-| `Rubeus.exe` | `1bfbefa4ff4d0df3ee0090b5079cf84ed2e8d5377ba5b7a30afd88367d57b9ff` |
+| `m.exe` (Mimikatz) | [`61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1`](https://www.virustotal.com/gui/file/61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1) |
+| `Rubeus.exe` | [`1bfbefa4ff4d0df3ee0090b5079cf84ed2e8d5377ba5b7a30afd88367d57b9ff`](https://www.virustotal.com/gui/file/1bfbefa4ff4d0df3ee0090b5079cf84ed2e8d5377ba5b7a30afd88367d57b9ff) |
 | `rshell.b64` | `f66c111eb7f03284c7b4cb6d3ef4794f2f75f03e2445e88ae2001e6f99d112a0` |
 | `r.bat` | `c263ec02424e489dd8b935669123c0a615030581d943be6923f0af85fa95c3d6` |
 | `r2.bat` | `ce4dd69ae8c557934b384da71c485d5cca04d899a4f4f6080273aedfa3679dcd` |

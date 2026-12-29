@@ -67,7 +67,7 @@ Those two bytes matter. They suggest that the file on the server is stored witho
 
 `OneDriverUpdate.exe` is a 64-bit Windows program with one job: get the next stage running inside Microsoft Edge without being noticed. This is the sample we analysed:
 
-SHA-256: `b7939611985b27bd9f38a9e08015630488acf91b6194077e330a4f7e81b6e96d`
+SHA-256: [`b7939611985b27bd9f38a9e08015630488acf91b6194077e330a4f7e81b6e96d`](https://www.virustotal.com/gui/file/b7939611985b27bd9f38a9e08015630488acf91b6194077e330a4f7e81b6e96d)
 
 ### How it ties to the campaign
 
@@ -117,7 +117,7 @@ Not yet. We scanned the loader with the same signatures as the other files, and 
 
 Detecting a file months later proves little. What matters is whether the rules were there when the attack happened.
 
-THOR posts its matches publicly on VirusTotal, so anyone can check. Every one of the 12 LNK files has at least one THOR match there. For nine of them, the first match is stamped within about an hour of the file's first submission.
+THOR posts its matches publicly on VirusTotal, so anyone can check. Every one of the 12 LNK files has at least one THOR match there, and the [file list](#files) links to them. For nine of them, the first match is stamped within about an hour of the file's first submission.
 
 ![THOR comment on VirusTotal for the earliest LNK file](/images/blog/kimsuky-thor-figure-02.png)
 
@@ -212,27 +212,27 @@ And here is how each LNK file scored:
 
 | SHA-256 | File |
 | --- | --- |
-| `62b88a46261388ac0fcfcd3cccbd18d38fd566027c3ff49188b7ac91f8576ce2` | LNK, unnamed; decoy Wetax위택스 주민세 전자고지.pdf (local tax notice) |
-| `f4e6b1b36b1eea56aafbfc1b7fe6b43fe1273b963225aecfc1286eb400dce8de` | LNK, 비정상 거래내역.pdf.lnk (abnormal transactions) |
-| `51a11a4a6ff640d9f9d70ebedfb96d85fa3affb0a1a14c34b9599a621deefb60` | LNK, 금융거래내역.html.lnk (financial transactions) |
-| `b61303d56d294e36aee14db32731a543c3c07db7d0d4f492268acb26ca08ed09` | LNK, Scourt_2026_09_10100.pdf.lnk |
-| `03c79dd9257b1acee60213e82718b19e22bc936781804690a315c4cb85638c22` | LNK, KB_부가서비스_변경안내.pdf.lnk (KB service change) |
-| `008d56b15f4353c98f3f69c8e93c629c3f6f0af8cf8852ce0bccf4945de7c24e` | LNK, NHIS_2026_09_10100.pdf.lnk |
-| `a6fff495c6b4a3b9414d31bbe1058aa204b949c36bd60f54f1f0df2f0a189635` | LNK, 국민연금_노령연금_안내.pdf.lnk (national pension) |
-| `850d3329709cb3758d6bb97b7bcd570b656a2b89218250c0cb873bf7e943ef85` | LNK, 교통과태료_고지서.pdf.lnk (traffic fine) |
-| `7623698c62a3d7038453518b67285ed297b48976b06745173e6cb4f3e71698b7` | LNK, 차선변경위반_과태료취소_통지서.pdf.lnk (lane-change fine) |
-| `0879ba324263d0fd6a1159267f9dcacabeb3f418e3a5b8a43ae9f57f7570e01f` | LNK, unnamed; decoy 후불교통카드 이용대금 연체안내.pdf (overdue transit card payment) |
-| `3f006bf15f1d4dc6ce02bcfdbe8bf2797b09f65153dc28b7241f45f511e97432` | LNK, 기프트카드정보.pdf.lnk (gift cards) |
-| `b3d82c56c7cb363b12d80155c8c8d2cb7c570939555c5e9f55ac5f88b11284b0` | LNK, EV충전_지원금_정산_2026Q3.pdf.lnk (EV charging subsidy) |
-| `c7f9f7347c887f511874e4b185f598680c179d6d6e54810196b0ce8ff2d2cf8b` | ZIP containing the KB lure |
-| `2bb7348c9ba5e9a839fc3dc39d7fd8090fab25bff0e373d51b30fe23aef37e11` | ZIP containing the financial-transactions lure |
+| [`62b88a46261388ac0fcfcd3cccbd18d38fd566027c3ff49188b7ac91f8576ce2`](https://www.virustotal.com/gui/file/62b88a46261388ac0fcfcd3cccbd18d38fd566027c3ff49188b7ac91f8576ce2/community) | LNK, unnamed; decoy Wetax위택스 주민세 전자고지.pdf (local tax notice) |
+| [`f4e6b1b36b1eea56aafbfc1b7fe6b43fe1273b963225aecfc1286eb400dce8de`](https://www.virustotal.com/gui/file/f4e6b1b36b1eea56aafbfc1b7fe6b43fe1273b963225aecfc1286eb400dce8de/community) | LNK, 비정상 거래내역.pdf.lnk (abnormal transactions) |
+| [`51a11a4a6ff640d9f9d70ebedfb96d85fa3affb0a1a14c34b9599a621deefb60`](https://www.virustotal.com/gui/file/51a11a4a6ff640d9f9d70ebedfb96d85fa3affb0a1a14c34b9599a621deefb60/community) | LNK, 금융거래내역.html.lnk (financial transactions) |
+| [`b61303d56d294e36aee14db32731a543c3c07db7d0d4f492268acb26ca08ed09`](https://www.virustotal.com/gui/file/b61303d56d294e36aee14db32731a543c3c07db7d0d4f492268acb26ca08ed09/community) | LNK, Scourt_2026_09_10100.pdf.lnk |
+| [`03c79dd9257b1acee60213e82718b19e22bc936781804690a315c4cb85638c22`](https://www.virustotal.com/gui/file/03c79dd9257b1acee60213e82718b19e22bc936781804690a315c4cb85638c22/community) | LNK, KB_부가서비스_변경안내.pdf.lnk (KB service change) |
+| [`008d56b15f4353c98f3f69c8e93c629c3f6f0af8cf8852ce0bccf4945de7c24e`](https://www.virustotal.com/gui/file/008d56b15f4353c98f3f69c8e93c629c3f6f0af8cf8852ce0bccf4945de7c24e/community) | LNK, NHIS_2026_09_10100.pdf.lnk |
+| [`a6fff495c6b4a3b9414d31bbe1058aa204b949c36bd60f54f1f0df2f0a189635`](https://www.virustotal.com/gui/file/a6fff495c6b4a3b9414d31bbe1058aa204b949c36bd60f54f1f0df2f0a189635/community) | LNK, 국민연금_노령연금_안내.pdf.lnk (national pension) |
+| [`850d3329709cb3758d6bb97b7bcd570b656a2b89218250c0cb873bf7e943ef85`](https://www.virustotal.com/gui/file/850d3329709cb3758d6bb97b7bcd570b656a2b89218250c0cb873bf7e943ef85/community) | LNK, 교통과태료_고지서.pdf.lnk (traffic fine) |
+| [`7623698c62a3d7038453518b67285ed297b48976b06745173e6cb4f3e71698b7`](https://www.virustotal.com/gui/file/7623698c62a3d7038453518b67285ed297b48976b06745173e6cb4f3e71698b7/community) | LNK, 차선변경위반_과태료취소_통지서.pdf.lnk (lane-change fine) |
+| [`0879ba324263d0fd6a1159267f9dcacabeb3f418e3a5b8a43ae9f57f7570e01f`](https://www.virustotal.com/gui/file/0879ba324263d0fd6a1159267f9dcacabeb3f418e3a5b8a43ae9f57f7570e01f/community) | LNK, unnamed; decoy 후불교통카드 이용대금 연체안내.pdf (overdue transit card payment) |
+| [`3f006bf15f1d4dc6ce02bcfdbe8bf2797b09f65153dc28b7241f45f511e97432`](https://www.virustotal.com/gui/file/3f006bf15f1d4dc6ce02bcfdbe8bf2797b09f65153dc28b7241f45f511e97432/community) | LNK, 기프트카드정보.pdf.lnk (gift cards) |
+| [`b3d82c56c7cb363b12d80155c8c8d2cb7c570939555c5e9f55ac5f88b11284b0`](https://www.virustotal.com/gui/file/b3d82c56c7cb363b12d80155c8c8d2cb7c570939555c5e9f55ac5f88b11284b0/community) | LNK, EV충전_지원금_정산_2026Q3.pdf.lnk (EV charging subsidy) |
+| [`c7f9f7347c887f511874e4b185f598680c179d6d6e54810196b0ce8ff2d2cf8b`](https://www.virustotal.com/gui/file/c7f9f7347c887f511874e4b185f598680c179d6d6e54810196b0ce8ff2d2cf8b) | ZIP containing the KB lure |
+| [`2bb7348c9ba5e9a839fc3dc39d7fd8090fab25bff0e373d51b30fe23aef37e11`](https://www.virustotal.com/gui/file/2bb7348c9ba5e9a839fc3dc39d7fd8090fab25bff0e373d51b30fe23aef37e11) | ZIP containing the financial-transactions lure |
 | `dac86b8979a14dd1b1417abcf0f3850c2220780ff578a957afb60d362160eb3b` | ZIP containing the abnormal-transactions lure |
-| `a4951af0c40c0fd6ff80f0d21ea4ff2c094a156c19b85a2603d0c96bf42ef157` | VBScript, abnormal-transactions lure |
+| [`a4951af0c40c0fd6ff80f0d21ea4ff2c094a156c19b85a2603d0c96bf42ef157`](https://www.virustotal.com/gui/file/a4951af0c40c0fd6ff80f0d21ea4ff2c094a156c19b85a2603d0c96bf42ef157) | VBScript, abnormal-transactions lure |
 | `5ff9b942af1b691d70d6c133bd7abb6952d5551e4b7f5c6380cb84b8f9c59af2` | VBScript, KB lure |
 | `6922ed444769b97481c98d31e2fd1277e09a9966baa87017e43cf1afa26a2ec5` | VBScript variant |
-| `8b7e1cfdf95061e9cca954e93927029a26c7eee1feb9a132d48f2cb2096b174c` | PowerShell downloader |
-| `92d26ba5dad5cbd03403132b1dddb025174a0feecb9ddfee911123411d22c01c` | PowerShell downloader, different XOR key |
-| `b7939611985b27bd9f38a9e08015630488acf91b6194077e330a4f7e81b6e96d` | Loader, `OneDriverUpdate.exe` |
+| [`8b7e1cfdf95061e9cca954e93927029a26c7eee1feb9a132d48f2cb2096b174c`](https://www.virustotal.com/gui/file/8b7e1cfdf95061e9cca954e93927029a26c7eee1feb9a132d48f2cb2096b174c) | PowerShell downloader |
+| [`92d26ba5dad5cbd03403132b1dddb025174a0feecb9ddfee911123411d22c01c`](https://www.virustotal.com/gui/file/92d26ba5dad5cbd03403132b1dddb025174a0feecb9ddfee911123411d22c01c) | PowerShell downloader, different XOR key |
+| [`b7939611985b27bd9f38a9e08015630488acf91b6194077e330a4f7e81b6e96d`](https://www.virustotal.com/gui/file/b7939611985b27bd9f38a9e08015630488acf91b6194077e330a4f7e81b6e96d) | Loader, `OneDriverUpdate.exe` |
 
 ### Network
 
