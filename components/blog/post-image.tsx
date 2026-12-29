@@ -50,7 +50,7 @@ export function PostImage({ src, alt, title, width, height, wide }: PostImagePro
           width={width}
           height={height}
           data-wide={wide ? "" : undefined}
-          sizes={wide ? "(min-width: 960px) 860px, 100vw" : "(min-width: 728px) 680px, 100vw"}
+          sizes={wide ? "(min-width: 960px) 860px, 100vw" : "(min-width: 672px) 624px, 100vw"}
         />
         <span
           aria-hidden

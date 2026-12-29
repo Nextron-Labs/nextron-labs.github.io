@@ -52,8 +52,8 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <article className="relative isolate">
       <PageBackdrop position="50% 10%" />
-      {/* 680px of text: about 70 characters per line. Images and tables may be wider, see .prose-post. */}
-      <div className="mx-auto max-w-[728px] px-4 pb-12 pt-32 sm:px-6">
+      {/* 624px of text: 60 to 75 characters per line. Images and tables may be wider, see .prose-post. */}
+      <div className="mx-auto max-w-[672px] px-4 pb-12 pt-32 sm:px-6">
         <Link
           href="/blog"
           className="rise group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-black/40 px-4 text-sm text-fg-soft transition-colors hover:border-highlight/40 hover:text-highlight"
@@ -83,7 +83,7 @@ export default async function PostPage({ params }: PostPageProps) {
         </header>
 
         {post.titleImage && (
-          <div className="relative mt-10 aspect-video overflow-hidden rounded-2xl border border-line min-[960px]:-mx-[90px]">
+          <div className="relative mt-10 aspect-video overflow-hidden rounded-2xl border border-line min-[960px]:-mx-[118px]">
             <Image
               src={post.titleImage}
               alt=""
@@ -136,7 +136,7 @@ export default async function PostPage({ params }: PostPageProps) {
                           src={other.titleImage}
                           alt=""
                           fill
-                          sizes="(min-width: 640px) 330px, 100vw"
+                          sizes="(min-width: 640px) 302px, 100vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       </div>
