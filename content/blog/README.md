@@ -80,7 +80,9 @@ rest is up to the text:
   headings, so they should say what the section contains.
 - **Captions:** put one line in italics directly below an image: `*Figure 1. What it shows.*`
 - **Links:** link to our other posts and projects where they help the reader.
-- **Tags:** reuse the ones on the blog page. Tags that at least two posts share become a filter there.
+- **Tags:** use at least one that belongs to a topic, such as `thor`, `threat-hunting`, `malware-analysis`,
+  `incident-response`, `yara` or `ai`. The blog page filters by topic, and [lib/blog-topics.ts](../../lib/blog-topics.ts)
+  lists which tags belong to which. All other tags are fine too.
 - **Callouts:** for the one or two things nobody should miss. They work as on GitHub, with `NOTE`, `TIP`, `IMPORTANT`,
   `WARNING` or `CAUTION`:
 
@@ -91,7 +93,8 @@ rest is up to the text:
 
 ## Images, Markdown and preview
 
-- **Images** go in `public/images/blog/` and are linked as `/images/blog/...`. They are resized automatically.
+- **Images** go in `public/images/blog/` and are linked as `/images/blog/...`. They are resized automatically,
+  and readers can tap an image in the text to enlarge it.
 - **Title images** work best in 16:9, about 1600 × 900 pixels, with the subject in the middle: the overview page cuts
   off the sides.
 - **Markdown** works as on GitHub: tables, task lists, footnotes and code blocks. Code is highlighted if you name

@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react"
 import { PostContent } from "@/components/blog/post-content"
 import { PageBackdrop } from "@/components/page-backdrop"
 import { getBlogPost, getBlogPosts, getRelatedPosts } from "@/lib/blog"
+import { topicsOf } from "@/lib/blog-topics"
 import { formatDay } from "@/lib/format"
 
 /** Posts with more words than this get a table of contents. */
@@ -42,6 +43,7 @@ export default async function PostPage({ params }: PostPageProps) {
   const post = getBlogPost((await params).slug)
   if (!post) notFound()
 
+  const topics = topicsOf(post.tags)
   const related = getRelatedPosts(post, 2)
   const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties
 
@@ -93,19 +95,22 @@ export default async function PostPage({ params }: PostPageProps) {
         </div>
 
         <footer className="mt-16 border-t border-line pt-8">
-          {post.tags.length > 0 && (
-            <ul className="flex flex-wrap gap-2" aria-label="Topics">
-              {post.tags.map((tag) => (
-                <li key={tag}>
+          {topics.length > 0 && (
+            <ul className="flex flex-wrap gap-2" aria-label="More posts by topic">
+              {topics.map(({ slug, name }) => (
+                <li key={slug}>
                   <Link
-                    href={`/blog/?topic=${encodeURIComponent(tag)}`}
+                    href={`/blog/?topic=${slug}`}
                     className="chip min-h-11 px-4 hover:border-highlight/40 hover:text-highlight sm:min-h-9"
                   >
-                    {tag}
+                    {name}
                   </Link>
                 </li>
               ))}
             </ul>
+          )}
+          {post.tags.length > 0 && (
+            <p className="mt-5 meta text-fg-muted">{post.tags.map((tag) => `#${tag}`).join("  ")}</p>
           )}
 
           {related.length > 0 && (

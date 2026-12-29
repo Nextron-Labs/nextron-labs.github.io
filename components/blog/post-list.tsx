@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Reveal } from "@/components/fx/reveal"
 import type { BlogPostSummary } from "@/lib/blog"
+import { BLOG_TOPICS, topicsOf } from "@/lib/blog-topics"
 import { formatDay } from "@/lib/format"
 
 /** The posts of the blog page: the newest one large, the others as a list, with a filter by topic. */
@@ -14,39 +15,34 @@ export function PostList({ posts }: { posts: BlogPostSummary[] }) {
   // Topic links in a post lead here as /blog/?topic=thor. The page is static, so the browser reads the address.
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("topic")
-    if (wanted && posts.some((post) => post.tags.includes(wanted))) setTopic(wanted)
+    if (posts.some((post) => topicsOf(post.tags).some(({ slug }) => slug === wanted))) setTopic(wanted)
   }, [posts])
 
   const choose = (next: string | null) => {
     setTopic(next)
-    window.history.replaceState(null, "", next ? `?topic=${encodeURIComponent(next)}` : window.location.pathname)
+    window.history.replaceState(null, "", next ? `?topic=${next}` : window.location.pathname)
   }
-
-  // Only topics that group posts; a tag used once would just repeat a card. The chosen one always shows.
-  const topics = useMemo(() => {
-    const counts = new Map<string, number>()
-    for (const tag of posts.flatMap((post) => post.tags)) counts.set(tag, (counts.get(tag) ?? 0) + 1)
-    return [...counts]
-      .filter(([tag, count]) => count > 1 || tag === topic)
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  }, [posts, topic])
 
   if (posts.length === 0) return <p className="py-12 text-fg-muted">No posts yet.</p>
 
-  const shown = topic ? posts.filter((post) => post.tags.includes(topic)) : posts
+  const postsAbout = (slug: string) => posts.filter((post) => topicsOf(post.tags).some((other) => other.slug === slug))
+  const topics = BLOG_TOPICS.map(({ slug, name }) => ({ slug, name, count: postsAbout(slug).length })).filter(
+    ({ count }) => count > 0,
+  )
+  const shown = topic ? postsAbout(topic) : posts
 
   return (
     <>
       {topics.length > 0 && (
         <div role="group" aria-label="Filter by topic" className="mb-8 flex flex-wrap gap-1">
           <TopicButton label="All" count={posts.length} active={topic === null} onClick={() => choose(null)} />
-          {topics.map(([tag, count]) => (
+          {topics.map(({ slug, name, count }) => (
             <TopicButton
-              key={tag}
-              label={tag}
+              key={slug}
+              label={name}
               count={count}
-              active={topic === tag}
-              onClick={() => choose(topic === tag ? null : tag)}
+              active={topic === slug}
+              onClick={() => choose(topic === slug ? null : slug)}
             />
           ))}
         </div>

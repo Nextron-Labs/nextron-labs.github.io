@@ -1,9 +1,9 @@
-import Image from "next/image"
 import Link from "next/link"
 import Markdown from "react-markdown"
 import rehypeHighlight from "rehype-highlight"
 import rehypeSlug from "rehype-slug"
 import remarkGfm from "remark-gfm"
+import { PostImage } from "@/components/blog/post-image"
 import { rehypeFigures, rehypeTableOfContents, remarkCallouts } from "@/lib/post-markdown"
 import { getImageSize } from "@/lib/projects"
 
@@ -56,18 +56,7 @@ export function PostContent({ content, slug, tableOfContents = false }: PostCont
             if (!size) {
               throw new Error(`Blog post "${slug}": image ${src} not found; put it in public/images/blog/`)
             }
-            // Only images that fill the wide column leave the text column, see .prose-post in globals.css.
-            const wide = size.width >= 860 ? "" : undefined
-            return (
-              <Image
-                src={src}
-                alt={alt}
-                title={title}
-                {...size}
-                data-wide={wide}
-                sizes={wide === undefined ? "(min-width: 728px) 680px, 100vw" : "(min-width: 960px) 860px, 100vw"}
-              />
-            )
+            return <PostImage src={src} alt={alt} title={title} {...size} wide={size.width >= 860} />
           },
         }}
       >
