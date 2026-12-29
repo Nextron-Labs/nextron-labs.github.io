@@ -11,15 +11,11 @@ In its [recent report on Kimsuky](https://mp.weixin.qq.com/s/rfYtgzO3WdO1AQ_vBBA
 
 A published report is usually where our work starts. We wanted to know how much of this campaign was still undocumented, how the malware works underneath, and whether THOR was ready for it before anyone had written about it.
 
-Using 360's findings as a starting point, we went hunting on VirusTotal and found nine more malicious shortcut (LNK) files and three domains that were not in the published indicators. We reverse engineered the loader that connects the scripts to the final payload and recovered its addresses, its encryption key and its injection method.
-
-And when we ran THOR over the delivery chain, it flagged all of the ZIP, shortcut and script files. None of the 17 rules that fired carries Kimsuky's name. They are general rules, and most of them were written years before this campaign.
+Using 360's findings as a starting point, we went hunting on VirusTotal and found nine more malicious shortcut (LNK) files and three domains that were not in the published indicators. We reverse engineered the loader that connects the scripts to the final payload and recovered its addresses, its encryption key and its injection method. And when we ran THOR over the delivery chain, it flagged all of the ZIP, shortcut and script files. None of the 17 rules that fired carries Kimsuky's name. They are general rules, and most of them were written years before this campaign.
 
 ## The campaign in brief
 
-The victim receives a ZIP file with what looks like a PDF inside. It is really an LNK file. In the original chain, opening it runs a small VBScript that shows a harmless document while a PowerShell script starts in the background. That script creates a scheduled task and downloads a program called `OneDriverUpdate.exe`, with an extra "r" that is easy to read past.
-
-According to 360, the last stage is a remote control tool written in Go that runs inside `msedge.exe`, steals browser credentials, moves files and opens a remote shell.
+The victim receives a ZIP file with what looks like a PDF inside. It is really an LNK file. In the original chain, opening it runs a small VBScript that shows a harmless document while a PowerShell script starts in the background. That script creates a scheduled task and downloads a program called `OneDriverUpdate.exe`, with an extra "r" that is easy to read past. According to 360, the last stage is a remote control tool written in Go that runs inside `msedge.exe`, steals browser credentials, moves files and opens a remote shell.
 
 ## From one report to a wider campaign
 
@@ -81,15 +77,11 @@ The loader contains the same download address that the PowerShell scripts use to
 
 The main function does not decompile. It is cut into small blocks joined by jumps, with fake branches and instructions that do nothing scattered between them. We removed the junk, followed the real path through the code and rebuilt the function from there.
 
-The strings needed separate work. Each one is encoded with its own pair of constants, so there is no single key that unlocks them all. Once decoded, they gave us the web addresses, the user agent, the path to Edge and the name of the `.log` file.
-
-Most of the Windows functions that matter are looked up through a variant of the MurmurHash2 algorithm, and we matched those values back to the real function names in the Windows libraries.
+The strings needed separate work. Each one is encoded with its own pair of constants, so there is no single key that unlocks them all. Once decoded, they gave us the web addresses, the user agent, the path to Edge and the name of the `.log` file. Most of the Windows functions that matter are looked up through a variant of the MurmurHash2 algorithm, and we matched those values back to the real function names in the Windows libraries.
 
 ### Checks before it starts
 
-Before it touches the network, the loader asks Windows for debug privileges and then looks for signs that someone is watching. It reads the flag Windows sets on a debugged process, checks for hardware breakpoints, and measures how long its own checks take. More than 50 milliseconds is treated as a debugger.
-
-It also wants at least 3 GB of memory, which many small analysis machines do not have. If any check fails, the program simply ends.
+Before it touches the network, the loader asks Windows for debug privileges and then looks for signs that someone is watching. It reads the flag Windows sets on a debugged process, checks for hardware breakpoints, and measures how long its own checks take. More than 50 milliseconds is treated as a debugger. It also wants at least 3 GB of memory, which many small analysis machines do not have. If any check fails, the program simply ends.
 
 ### Two downloads
 
@@ -109,9 +101,7 @@ The loader starts a new `msedge.exe` in a suspended state and places the decrypt
 | 4 | `NtQueueApcThreadEx` | Queue the code on Edge's main thread |
 | 5 | `NtResumeThread` | Wake the process, which runs the code |
 
-None of these are called the normal way. The loader reads the system call numbers out of `ntdll.dll`, and if a security product has already modified one of those functions, it works out the number from its neighbours. It then borrows the call instruction from `ntdll.dll` too, so the call appears to come from a legitimate place.
-
-The approach closely resembles public projects in the "Hell's Gate" family. It is not new, but it is aimed squarely at products that rely on watching those functions from inside the process.
+None of these are called the normal way. The loader reads the system call numbers out of `ntdll.dll`, and if a security product has already modified one of those functions, it works out the number from its neighbours. It then borrows the call instruction from `ntdll.dll` too, so the call appears to come from a legitimate place. The approach closely resembles public projects in the "Hell's Gate" family. It is not new, but it is aimed squarely at products that rely on watching those functions from inside the process.
 
 ### Cleaning up
 
