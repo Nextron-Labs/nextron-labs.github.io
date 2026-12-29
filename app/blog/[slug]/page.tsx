@@ -4,11 +4,13 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
+import { CopyLinkButton } from "@/components/blog/copy-link-button"
 import { PostContent } from "@/components/blog/post-content"
 import { PageBackdrop } from "@/components/page-backdrop"
 import { getBlogPost, getBlogPosts, getRelatedPosts } from "@/lib/blog"
 import { topicsOf } from "@/lib/blog-topics"
 import { formatDay } from "@/lib/format"
+import { SITE_URL } from "@/lib/site"
 
 /** Posts with more words than this get a table of contents. */
 const LONG_POST_WORDS = 1500
@@ -69,12 +71,15 @@ export default async function PostPage({ params }: PostPageProps) {
               {post.summary}
             </p>
           )}
-          <p className="rise mt-6 font-mono text-caption leading-relaxed text-fg-muted" style={delay(180)}>
-            {post.author && <span className="text-fg">{post.author} · </span>}
-            <time dateTime={post.date}>{formatDay(post.date)}</time> ·{" "}
-            <span className="whitespace-nowrap">{post.readingMinutes} min read</span>
-            {post.draft && <span className="text-brand"> · Draft, not published</span>}
-          </p>
+          <div className="rise mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4" style={delay(180)}>
+            <p className="font-mono text-caption leading-relaxed text-fg-muted">
+              {post.author && <span className="text-fg">{post.author} · </span>}
+              <time dateTime={post.date}>{formatDay(post.date)}</time> ·{" "}
+              <span className="whitespace-nowrap">{post.readingMinutes} min read</span>
+              {post.draft && <span className="text-brand"> · Draft, not published</span>}
+            </p>
+            <CopyLinkButton url={`${SITE_URL}/blog/${post.slug}/`} />
+          </div>
         </header>
 
         {post.titleImage && (
